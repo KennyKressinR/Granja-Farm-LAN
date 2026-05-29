@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌾 FarmaCooper</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--g1:#2d5a1b;--g2:#4a8a2e;--g3:#7ec850;--gold:#FFD700;--amber:#FF9800;--panel:rgba(255,255,255,0.96);--shadow:0 6px 24px rgba(0,0,0,0.18)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Nunito',sans-serif;touch-action:manipulation}
+body{background:linear-gradient(170deg,#a8e6ff 0%,#7dcef5 35%,#5aad3a 35%,#3d8a22 100%);position:relative}
+.cl{position:fixed;top:0;pointer-events:none;z-index:0;background:#fff;border-radius:50px;opacity:.82}
+.cl::before,.cl::after{content:'';position:absolute;background:#fff;border-radius:50%}
+#cl1{width:90px;height:28px;top:5vh;animation:cld 20s linear infinite}
+#cl1::before{width:46px;height:40px;top:-18px;left:12px}
+#cl1::after{width:32px;height:30px;top:-12px;left:42px}
+#cl2{width:120px;height:34px;top:13vh;animation:cld 28s linear infinite 9s}
+#cl2::before{width:60px;height:50px;top:-22px;left:16px}
+#cl2::after{width:44px;height:38px;top:-16px;left:56px}
+#cl3{width:70px;height:22px;top:22vh;animation:cld 24s linear infinite 16s}
+#cl3::before{width:36px;height:32px;top:-14px;left:8px}
+#cl3::after{width:26px;height:24px;top:-10px;left:30px}
+@keyframes cld{from{transform:translateX(-180px)}to{transform:translateX(110vw)}}
+#rainWrap{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
+#rainWrap::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,50,.58) 0%,rgba(15,25,45,.42) 60%,rgba(10,20,35,.25) 100%);z-index:0}
+#rainWrap.stormy::before{background:linear-gradient(180deg,rgba(8,12,28,.75) 0%,rgba(6,10,24,.62) 60%,rgba(4,8,20,.45) 100%)}
+.rdrop{position:absolute;width:2px;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(200,230,255,.88) 55%,rgba(255,255,255,1) 100%);border-radius:1px;box-shadow:0 0 3px rgba(180,220,255,.55);animation:rdrop linear infinite;top:-30px;z-index:1}
+@keyframes rdrop{to{transform:translateY(115vh) skewX(-6deg)}}
+#rainWrap.on{display:block}
+.scr{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.scr.hide{display:none!important}
+#sTitle{background:linear-gradient(160deg,#0d2e05 0%,#1a5c0a 30%,#2d8c14 55%,#56b82a 75%,#8fda4f 100%);position:relative;overflow:hidden}
+#sTitle::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,220,80,.18) 0%,transparent 65%),radial-gradient(ellipse at 20% 80%,rgba(80,200,80,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(40,160,60,.12) 0%,transparent 50%);pointer-events:none}
+#sTitle::after{content:'';position:absolute;bottom:0;left:-10%;right:-10%;height:38%;background:radial-gradient(ellipse at 50% 100%,#1e6b09 0%,#2d8c14 50%,transparent 100%);pointer-events:none;border-radius:50% 50% 0 0/30% 30% 0 0}
+.logo{text-align:center;margin-bottom:20px;animation:flt 3.2s ease-in-out infinite;position:relative;z-index:2}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.logo .emjs{font-size:58px;display:block;margin-bottom:4px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.logo h1{font-family:'Fredoka One';font-size:52px;background:linear-gradient(180deg,#ffffff 0%,#d4ffb0 40%,#a8e870 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));letter-spacing:3px}
+.logo p{color:rgba(255,255,255,.8);font-weight:800;font-size:13px;margin-top:4px;letter-spacing:.5px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.panel{background:rgba(255,255,255,0.10);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-radius:26px;padding:22px 18px;width:100%;max-width:360px;box-shadow:0 8px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.22);position:relative;z-index:2}
+.panel h2{font-family:'Fredoka One';font-size:20px;color:#fff;margin-bottom:14px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.panel input[type=text]{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:14px}
+.panel input[type=text]::placeholder{color:rgba(255,255,255,.55)}
+.panel input[type=text]:focus{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.24);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.panel .avPick{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+.panel .bGh{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.28)}
+.panel .bGh:active{background:rgba(255,255,255,.24)}
+.btn{display:block;width:100%;padding:13px 18px;border:none;border-radius:13px;font-family:'Nunito';font-weight:900;font-size:15px;cursor:pointer;transition:.14s;margin-bottom:8px}
+.btn:last-child{margin-bottom:0}
+.btn:active{transform:scale(.95) translateY(2px)!important;filter:brightness(.9)}
+.bG{background:linear-gradient(135deg,#43a028,#7dd44a);color:#fff;box-shadow:0 4px 0 #2d7012}
+.bG:active{box-shadow:0 1px 0 #2d7012}
+.bA{background:linear-gradient(135deg,#f08c00,#ffd44a);color:#5a2800;box-shadow:0 4px 0 #b06500}
+.bA:active{box-shadow:0 1px 0 #b06500}
+.bB{background:linear-gradient(135deg,#1976d2,#64b5f6);color:#fff;box-shadow:0 4px 0 #0d47a1}
+.bB:active{box-shadow:0 1px 0 #0d47a1}
+.bR{background:linear-gradient(135deg,#d32f2f,#ef9a9a);color:#fff;box-shadow:0 3px 0 #991c1c}
+.bP{background:linear-gradient(135deg,#6a1b9a,#ce93d8);color:#fff;box-shadow:0 3px 0 #4a0072}
+.bGh{background:#fff;color:#444;border:2px solid #ddd}
+.bSm{padding:9px 13px;font-size:12px;border-radius:10px;width:auto;display:inline-flex;align-items:center;gap:4px;margin-bottom:0}
+.nameRow{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.avPick{font-size:32px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:#f0fbf0;border-radius:14px;cursor:pointer;flex-shrink:0;border:2px solid #c8e8b0}
+.avPick:active{transform:scale(.88)}
+input[type=text]{padding:11px 13px;border:2px solid #ddd;border-radius:12px;font-family:'Nunito';font-weight:700;font-size:14px;width:100%;outline:none;background:#fafff8;color:#222}
+input[type=text]:focus{border-color:var(--g3)}
+#sHost,#sJoin{background:linear-gradient(160deg,#0d2e05 0%,#1a5c0a 30%,#2d8c14 55%,#56b82a 75%,#8fda4f 100%)}
+#sHost::after,#sJoin::after{content:'';position:absolute;bottom:0;left:-10%;right:-10%;height:35%;background:radial-gradient(ellipse at 50% 100%,#1e6b09 0%,#2d8c14 50%,transparent 100%);pointer-events:none;border-radius:50% 50% 0 0/30% 30% 0 0}
+.codeBig{background:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.25));border:1.5px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;backdrop-filter:blur(6px)}
+.codeBig .lbl{color:rgba(255,255,255,.7);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.codeBig .cod{font-family:'Fredoka One';font-size:40px;color:#FFD700;letter-spacing:10px;display:block;text-shadow:0 2px 12px rgba(255,200,0,.5)}
+.codeBig .hint{color:rgba(255,255,255,.6);font-size:11px;margin-top:4px}
+.codeInp{width:100%;padding:13px;border:2px solid rgba(255,255,255,.3);border-radius:12px;font-family:'Fredoka One';font-size:30px;text-align:center;letter-spacing:8px;text-transform:uppercase;color:#fff;outline:none;background:rgba(255,255,255,.15);margin-bottom:10px;backdrop-filter:blur(4px)}
+.codeInp::placeholder{color:rgba(255,255,255,.35)}
+.codeInp:focus{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.22)}
+.pSlots{background:rgba(0,0,0,.2);border-radius:12px;padding:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,.1)}
+.pSlot{display:flex;align-items:center;gap:10px;padding:8px;border-radius:9px;margin-bottom:5px}
+.pSlot.filled{background:rgba(255,255,255,.15)}
+.pSlot.empty{background:rgba(0,0,0,.15);border:2px dashed rgba(255,255,255,.2)}
+.pSlot .av{font-size:24px;width:36px;text-align:center}
+.pSlot .pn{font-weight:800;font-size:14px;color:#fff}
+.pSlot.empty .pn{color:rgba(255,255,255,.4)}
+.pSlot .pt{font-size:11px;color:rgba(255,255,255,.6)}
+#sGame{padding:0;align-items:stretch;justify-content:flex-start;z-index:5}
+.hud{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(28,60,12,.97),rgba(34,72,16,.93));padding:6px 10px;display:flex;align-items:center;gap:5px;z-index:200;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.hSt{background:rgba(255,255,255,.1);border-radius:9px;padding:5px 8px;display:flex;align-items:center;gap:4px;flex:1;min-width:0;cursor:pointer}
+.hSt .hic{font-size:16px;flex-shrink:0}
+.hSt .hv{font-family:'Fredoka One';font-size:14px;color:#FFD700;line-height:1;white-space:nowrap}
+.hSt .hl{font-size:9px;color:rgba(255,255,255,.6);line-height:1}
+.hLv{background:linear-gradient(135deg,#c8940f,#ffc83a);border-radius:9px;padding:5px 8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;flex-shrink:0;min-width:44px}
+.hLv .lvt{font-family:'Fredoka One';font-size:12px;color:#5a2800;line-height:1}
+.hLv .xpb{width:100%;height:3px;background:rgba(0,0,0,.2);border-radius:2px;margin-top:2px;overflow:hidden}
+.hLv .xpf{height:100%;background:#5a2800;border-radius:2px;transition:width .5s}
+.hSeas{font-size:20px;cursor:pointer;flex-shrink:0}
+.hudAlert{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#f44336;border:2px solid rgba(28,60,12,.97);animation:alertPulse 1s infinite}
+@keyframes alertPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.ePips{display:flex;gap:2px;flex-wrap:wrap;max-width:72px}
+.ep{width:6px;height:6px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .2s}
+.ep.on{background:#FFD700}
+.world{position:fixed;top:58px;bottom:188px;left:0;right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:10}
+.world::-webkit-scrollbar{display:none}
+.farmWrap{padding:10px 10px 6px}
+.farmLabel{font-family:'Fredoka One';font-size:13px;color:#fff;background:rgba(28,60,12,.6);display:inline-block;padding:3px 10px;border-radius:8px;margin-bottom:6px}
+.seasBadge{font-size:12px;font-weight:800;color:#fff;background:rgba(28,60,12,.55);padding:3px 10px;border-radius:8px;display:inline-block;margin-bottom:4px;margin-right:5px}
+.dayBar{height:5px;background:rgba(255,255,255,.22);border-radius:4px;margin-bottom:8px;overflow:hidden}
+.dayFill{height:100%;background:linear-gradient(90deg,#FFD700,#ff9800);border-radius:4px;transition:width 1s linear}
+.taxBanner{background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff;border-radius:12px;padding:10px 14px;margin:0 10px 8px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;display:none}
+.taxBanner.show{display:flex}
+.taxBanner .tbi{font-size:20px;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px;background:rgba(90,50,20,.25);border-radius:14px;border:2.5px solid rgba(90,50,20,.22)}
+.cell{aspect-ratio:1;min-height:54px;border-radius:10px;border:2px solid rgba(80,40,10,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .12s;overflow:hidden;background:linear-gradient(160deg,#8f6236,#6b4220);box-shadow:inset 0 -2px 5px rgba(0,0,0,.22)}
+.cell:active{transform:scale(.88)}
+.cell.locked{background:linear-gradient(160deg,#4a4a4a,#2e2e2e);cursor:pointer;border-color:#555}
+.cell.locked::after{content:'🔒';font-size:15px;position:absolute}
+.cell.empty{background:linear-gradient(160deg,#7a5030,#5c3818)}
+.cell.wet{background:linear-gradient(160deg,#5a3a20,#3d2410)}
+.cell.ready{animation:rdy 1.4s ease-in-out infinite}
+@keyframes rdy{0%,100%{box-shadow:inset 0 -2px 5px rgba(0,0,0,.22),0 0 0 0 rgba(255,215,0,.7)}60%{box-shadow:inset 0 -2px 5px rgba(0,0,0,.22),0 0 0 7px rgba(255,215,0,0)}}
+.cell .pemi{font-size:20px;line-height:1}
+.cell .ptxt{font-size:8px;color:rgba(255,255,255,.85);font-weight:800;margin-top:1px}
+.cell .pbar{position:absolute;bottom:3px;left:4px;right:4px;height:3px;background:rgba(0,0,0,.28);border-radius:2px;overflow:hidden}
+.cell .pbf{height:100%;border-radius:2px;transition:width .8s}
+.cell .wtag{position:absolute;top:2px;left:2px;font-size:8px}
+.cell .ftag{position:absolute;top:2px;right:2px;font-size:8px}
+.cell .plus{font-size:18px;opacity:.28;color:#fff}
+.barnArea{padding:8px 10px;background:rgba(90,50,20,.18);border-radius:14px;margin:0 10px 8px;border:2px dashed rgba(90,50,20,.25)}
+.barnTitle{font-family:'Fredoka One';font-size:13px;color:#fff;background:rgba(28,60,12,.6);display:inline-block;padding:3px 10px;border-radius:8px;margin-bottom:8px}
+.barnGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.barnCell{background:rgba(255,255,255,.1);border-radius:11px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;cursor:pointer;border:2px solid transparent;transition:.14s}
+.barnCell:active{transform:scale(.9)}
+.barnCell .bIco{font-size:26px}
+.barnCell .bNm{font-size:9px;color:#fff;font-weight:800;text-align:center}
+.barnCell .bInc{font-size:10px;color:#FFD700;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:rgba(60,35,12,.22);border-radius:12px;border:2px solid rgba(80,40,10,.18)}
+.pgrid .cell{min-height:42px;border-radius:8px}
+.pgrid .cell .pemi{font-size:16px}
+/* Worker activity badge */
+.wrkBanner{display:flex;gap:5px;flex-wrap:wrap;padding:0 10px 6px}
+.wrkBadge{background:rgba(40,120,40,.6);border:1px solid rgba(100,255,100,.25);border-radius:8px;padding:3px 7px;font-size:9px;color:#7fff7f;font-weight:800;display:flex;align-items:center;gap:3px}
+.wrkBadge.pulse{animation:wrkP 2s ease-in-out infinite}
+@keyframes wrkP{0%,100%{opacity:1}50%{opacity:.6}}
+.btm{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(26,58,10,.98),rgba(16,44,6,1));border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.35);z-index:200}
+.tabs{display:flex;padding:7px 7px 0;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:50px;padding:6px 5px;border:none;background:transparent;color:rgba(255,255,255,.4);font-family:'Nunito';font-size:9px;font-weight:800;cursor:pointer;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.18s;position:relative}
+.tab .tI{font-size:18px;line-height:1}
+.tab.on{background:rgba(255,255,255,.1);color:#FFD700}
+.tBody{padding:7px 9px 14px;display:none;max-height:128px;overflow-y:auto}
+.tBody::-webkit-scrollbar{display:none}
+.tBody.on{display:block}
+.sGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.sCard{background:rgba(255,255,255,.09);border-radius:10px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:2px solid transparent;transition:.14s;position:relative;text-align:center}
+.sCard:active{transform:scale(.9)}
+.sCard.sel{border-color:#FFD700;background:rgba(255,215,0,.14)}
+.sCard.lk{opacity:.38;cursor:not-allowed}
+.sCard .sI{font-size:20px}
+.sCard .sN{font-size:8px;color:rgba(255,255,255,.8);font-weight:800}
+.sCard .sC{font-family:'Fredoka One';font-size:13px;color:#FFD700}
+.sCard .sX{font-size:7px;color:rgba(255,255,255,.42)}
+.sCard .slk{position:absolute;top:2px;right:2px;font-size:8px}
+/* SHOP */
+.shopScroll{max-height:128px;overflow-y:auto;padding-right:2px}
+.shopScroll::-webkit-scrollbar{display:none}
+.shopSec{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.9);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;margin:8px 0 5px;padding:0 2px}
+.shopSec::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.15);margin-left:4px}
+.shopSec:first-child{margin-top:0}
+.shSeedGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:4px}
+.shSeedCard{background:rgba(255,255,255,.09);border-radius:10px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:2px solid transparent;transition:.14s;position:relative}
+.shSeedCard:active{transform:scale(.9);background:rgba(255,255,255,.18)}
+.shSeedCard.poor{opacity:.38;cursor:not-allowed}
+.shSeedCard .ssI{font-size:22px;line-height:1}
+.shSeedCard .ssN{font-size:8px;color:rgba(255,255,255,.85);font-weight:800;text-align:center;line-height:1.1}
+.shSeedCard .ssC{font-size:10px;color:#FFD700;font-weight:900}
+.shSeedCard .ssLv{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.7);font-size:7px;font-weight:900;padding:1px 3px;border-radius:4px}
+.shSeedCard.poor .ssLv{background:rgba(255,80,80,.3);color:#ffaaaa}
+.shItemGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:4px}
+.shItemCard{background:rgba(255,255,255,.09);border-radius:10px;padding:8px 8px 7px;display:flex;align-items:center;gap:7px;cursor:pointer;transition:.14s;border:1.5px solid transparent}
+.shItemCard:active{transform:scale(.96);background:rgba(255,255,255,.18)}
+.shItemCard.poor{opacity:.38;cursor:not-allowed}
+.shItemCard.special{border-color:rgba(255,200,0,.3);background:rgba(255,200,0,.07)}
+.shItemCard .siI{font-size:22px;flex-shrink:0}
+.shItemCard .siTx .siN{font-size:10px;color:#fff;font-weight:800;line-height:1.2}
+.shItemCard .siTx .siC{font-size:9px;color:#FFD700;font-weight:700;margin-top:1px}
+/* WORKERS IN SHOP */
+.wrkCard{background:rgba(255,255,255,.08);border-radius:10px;padding:8px;margin-bottom:5px;border:1.5px solid rgba(255,255,255,.1);transition:.2s}
+.wrkCard.wrkHired{border-color:rgba(100,255,100,.3);background:rgba(40,120,40,.12)}
+.wrkHead{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px}
+.wrkEmo{font-size:26px;flex-shrink:0;line-height:1}
+.wrkMeta{flex:1;min-width:0}
+.wrkTitle{font-size:11px;color:#fff;font-weight:800;line-height:1.3}
+.wrkSubt{font-size:8px;color:rgba(255,255,255,.55);line-height:1.3}
+.wrkRate{font-size:9px;color:rgba(255,255,255,.7);margin-top:2px}
+.wrkRate b{color:#FFD700}
+.wrkOn{font-size:8px;background:rgba(100,255,100,.2);color:#7fff7f;padding:1px 5px;border-radius:4px;margin-left:3px;font-weight:900}
+.wrkHireBtn{display:block;width:100%;background:linear-gradient(135deg,#43a028,#7dd44a);color:#fff;border:none;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;font-family:'Nunito';transition:.14s}
+.wrkHireBtn:active{filter:brightness(.85)}
+.wrkSpeedBtn{display:block;width:100%;background:linear-gradient(135deg,#e07b00,#ffc93a);color:#3e1800;border:none;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;font-family:'Nunito';transition:.14s;margin-top:4px}
+.wrkSpeedBtn:active{filter:brightness(.85)}
+.wrkHireBtn.poor,.wrkSpeedBtn.poor{opacity:.4;cursor:not-allowed}
+.wrkMaxLbl{font-size:9px;color:#FFD700;font-weight:800;text-align:center;padding:3px 0;margin-top:4px}
+/* Seed priority panel */
+.wrkPrio{border-top:1px solid rgba(255,255,255,.1);margin-top:5px;padding-top:5px}
+.wrkPrioHd{font-size:8px;color:rgba(255,255,255,.55);font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.wrkPrioRow{display:flex;justify-content:space-between;align-items:center;padding:2px 0;font-size:9px;color:rgba(255,255,255,.85)}
+.wrkPrioRow .prioArrows{display:flex;gap:2px}
+.wrkArrBtn{background:rgba(255,255,255,.14);border:none;color:#fff;border-radius:3px;width:20px;height:18px;font-size:8px;cursor:pointer;line-height:1;font-family:'Nunito';font-weight:900}
+.wrkArrBtn:active{background:rgba(255,255,255,.3)}
+.wrkArrSp{display:inline-block;width:22px}
+/* UPGRADES */
+.upgGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.upgItem{background:rgba(255,255,255,.09);border-radius:10px;padding:7px;cursor:pointer;transition:.14s;position:relative}
+.upgItem:active{transform:scale(.95)}
+.upgItem.maxed{border:1.5px solid #FFD700;background:rgba(255,215,0,.1)}
+.upgItem.poor{opacity:.4;cursor:not-allowed}
+.upgItem .uI{font-size:18px}
+.upgItem .uN{font-size:10px;color:#fff;font-weight:800;margin-top:2px}
+.upgItem .uD{font-size:8px;color:rgba(255,255,255,.5);margin-top:1px}
+.upgItem .uC{font-size:9px;color:#FFD700;font-weight:700;margin-top:3px}
+.upgBadge{position:absolute;top:4px;right:4px;background:#FFD700;color:#5a2800;font-size:8px;font-weight:900;padding:1px 5px;border-radius:6px}
+.anGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.anItem{background:rgba(255,255,255,.09);border-radius:10px;padding:7px;cursor:pointer;transition:.14s}
+.anItem:active{transform:scale(.95)}
+.anItem.poor{opacity:.4;cursor:not-allowed}
+.anItem .anI{font-size:20px}
+.anItem .anN{font-size:10px;color:#fff;font-weight:800}
+.anItem .anD{font-size:8px;color:rgba(255,255,255,.5)}
+.anItem .anC{font-size:9px;color:#FFD700;font-weight:700}
+.anItem .anOwn{font-size:8px;color:#4CAF50;font-weight:700}
+.cpInfo{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:11px;padding:8px;margin-bottom:6px}
+.cpInfo .cpAv{font-size:28px}
+.cpInfo .cpNm{font-weight:800;color:#fff;font-size:13px}
+.cpInfo .cpSt{font-size:10px;color:rgba(255,255,255,.5)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;flex-shrink:0;animation:dp 2s infinite}
+.dot.off{background:#f44336;animation:none}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.3}}
+.cpBtns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cpBtn{padding:7px;border:none;background:rgba(255,255,255,.1);color:#fff;font-family:'Nunito';font-weight:800;font-size:10px;border-radius:9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.14s}
+.cpBtn:active{transform:scale(.93);background:rgba(255,255,255,.2)}
+.cpBtn .cbi{font-size:18px}
+/* Peer status bar */
+.peerStatus{font-size:9px;color:rgba(255,255,255,.5);text-align:center;margin-top:5px;padding:3px 8px;background:rgba(0,0,0,.2);border-radius:6px}
+.peerStatus.ok{color:#7fff7f}
+.peerStatus.err{color:#ff9090}
+.achList{display:flex;flex-direction:column;gap:4px}
+.achIt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:9px;background:rgba(255,255,255,.07)}
+.achIt.done{background:rgba(255,215,0,.13)}
+.achIt .aI{font-size:18px;flex-shrink:0}
+.achIt .aN{font-size:11px;color:#fff;font-weight:800}
+.achIt .aD{font-size:9px;color:rgba(255,255,255,.5)}
+.achIt .aP{font-size:9px;color:#FFD700;font-weight:800;margin-left:auto;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:flex;align-items:flex-end;justify-content:center}
+.ov.hide{display:none}
+.sheet{background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 22px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;animation:sup .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.handle{width:36px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 12px}
+.sheet h3{font-family:'Fredoka One';font-size:20px;color:var(--g1);margin-bottom:2px}
+.sheet .sub{font-size:12px;color:#999;margin-bottom:12px}
+.iRow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0}
+.iRow:last-of-type{border:none}
+.iRow .k{font-size:12px;color:#666}
+.iRow .v{font-size:12px;font-weight:800;color:#222}
+.sBadge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:800}
+.sbG{background:#e8f5e9;color:#1b5e20}.sbY{background:#fff8e1;color:#856600}.sbB{background:#e3f2fd;color:#1565c0}.sbR{background:#fce4ec;color:#c62828}
+.pdH{display:flex;align-items:center;gap:10px;background:#f4fdf4;border-radius:11px;padding:10px;margin-bottom:10px}
+.pdH .bI{font-size:40px}
+.btnRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.taxModal{background:#fff3e0;border-radius:14px;padding:14px;margin-bottom:12px;border:2px solid #ff9800}
+.taxModal h4{font-family:'Fredoka One';font-size:16px;color:#e65100;margin-bottom:6px}
+.taxRow{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px solid rgba(0,0,0,.06)}
+.taxTotal{display:flex;justify-content:space-between;padding:6px 0 0;font-size:14px;font-weight:900;color:#c62828}
+.anModal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anCard{background:#f4fdf4;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:2px solid #c8e8b0;transition:.14s}
+.anCard:active{transform:scale(.94)}
+.anCard.poor{opacity:.5;cursor:not-allowed}
+.anCard .acI{font-size:34px}
+.anCard .acN{font-weight:800;font-size:13px;color:#2d5a1b}
+.anCard .acD{font-size:10px;color:#888;text-align:center}
+.anCard .acC{font-weight:900;font-size:13px;color:#e65100}
+.anCard .acInc{font-size:10px;color:#4CAF50;font-weight:700}
+.anCard .acOwn{font-size:10px;color:#1565c0;font-weight:700}
+.upgModal{display:flex;flex-direction:column;gap:8px}
+.upgCard{background:#f4fdf4;border-radius:12px;padding:12px;border:2px solid #c8e8b0;cursor:pointer;transition:.14s}
+.upgCard:active{transform:scale(.98)}
+.upgCard.maxed{border-color:#FFD700;background:#fffde7}
+.upgCard.poor{opacity:.5}
+.upgCard .ucH{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.upgCard .ucI{font-size:26px}
+.upgCard .ucN{font-weight:800;font-size:14px;color:#2d5a1b}
+.upgCard .ucLv{font-size:11px;color:#888}
+.upgCard .ucD{font-size:12px;color:#555;margin-bottom:6px}
+.upgCard .ucC{font-weight:900;font-size:13px;color:#e65100}
+#notifs{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none;width:95vw}
+.notif{background:rgba(26,56,10,.95);color:#fff;border-radius:18px;padding:8px 14px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.28);animation:nIn .36s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.notif.suc{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
+.notif.gld{background:linear-gradient(135deg,#e65100,#fdd835);color:#3e1f00}
+.notif.cop{background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.notif.ach{background:linear-gradient(135deg,#4a148c,#ab47bc)}
+.notif.err{background:linear-gradient(135deg,#b71c1c,#ef5350)}
+.notif.warn{background:linear-gradient(135deg,#e65100,#ffa726)}
+@keyframes nIn{from{opacity:0;transform:translateY(-14px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+.lvFlash{position:fixed;inset:0;background:rgba(255,215,0,.15);z-index:900;pointer-events:none;animation:lvF .8s ease forwards}
+@keyframes lvF{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.incFloat{position:fixed;pointer-events:none;z-index:800;font-family:'Fredoka One';font-size:14px;color:#FFD700;text-shadow:1px 1px 0 rgba(0,0,0,.5);animation:incF 1.6s ease forwards}
+@keyframes incF{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-40px) scale(.8)}}
+
+/* ── MARKET TAGS ── */
+.mTag{position:absolute;top:2px;left:2px;font-size:7px;font-weight:900;padding:1px 4px;border-radius:4px;display:flex;align-items:center;gap:1px;line-height:1.2;z-index:2}
+.mDown{background:rgba(40,180,80,.9);color:#fff}
+.mUp{background:rgba(210,50,50,.9);color:#fff}
+.mTagBorder{border-width:2px!important;border-style:solid!important}
+.mBorderDown{border-color:rgba(40,200,90,.5)!important;background:rgba(40,200,90,.06)!important}
+.mBorderUp{border-color:rgba(210,50,50,.5)!important;background:rgba(210,50,50,.06)!important}
+.mktNews{background:rgba(0,0,0,.22);border-radius:8px;padding:4px 8px;font-size:10px;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px;align-items:center}
+.mktNewsItem{display:flex;align-items:center;gap:2px;font-weight:800;font-size:9px;padding:1px 5px;border-radius:5px}
+.mktNewsItem.down{background:rgba(40,200,80,.18);color:#7fff7f}
+.mktNewsItem.up{background:rgba(220,50,50,.18);color:#ff9090}
+.mktNewsLbl{font-size:8px;color:rgba(255,255,255,.4);font-weight:700;flex-shrink:0}
+
+/* ── FOX EVENT ── */
+.foxWrap{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);cursor:pointer}
+.foxWrap.hide{display:none!important}
+.foxBox{background:linear-gradient(135deg,#b34500,#ff7b00);border-radius:22px;padding:24px 28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.55),0 0 0 3px rgba(255,180,0,.4);animation:foxPop .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+@keyframes foxPop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.foxEmo{font-size:80px;display:block;animation:foxBob .5s ease-in-out infinite alternate;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+@keyframes foxBob{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-12px) rotate(8deg)}}
+.foxCountdown{font-family:'Fredoka One';font-size:48px;color:#fff;line-height:1;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+.foxCountdown.danger{color:#ffe000;animation:dangerPulse .28s ease-in-out infinite alternate}
+@keyframes dangerPulse{from{transform:scale(1)}to{transform:scale(1.25)}}
+.foxMsg{color:#ffe0b2;font-weight:900;font-size:15px;margin-top:4px}
+.foxLoot{font-size:11px;color:rgba(255,220,150,.65);margin-top:3px}
+
+/* ── PLAGUE EVENT ── */
+.plagueWrap{position:fixed;top:0;left:0;right:0;pointer-events:none;z-index:650}
+.plagueWrap.hide{display:none!important}
+.plagueBanner{background:linear-gradient(135deg,#4a1400,#8b2e00);border:2px solid #ff5500;border-radius:0 0 14px 14px;padding:7px 16px;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;gap:6px;justify-content:center;box-shadow:0 4px 16px rgba(200,80,0,.4)}
+.plagueTimer{font-family:'Fredoka One';font-size:20px;color:#ffb300}
+.cell.plagued{border-color:#ff5500!important;animation:plagueShake .22s ease-in-out infinite alternate!important}
+@keyframes plagueShake{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
+.cell.plagued::after{content:'🐛';position:absolute;top:2px;right:2px;font-size:14px;line-height:1;pointer-events:none}
+
+/* ── ENERGY REGEN ── */
+.ep.regen{background:rgba(255,215,0,.45)!important;animation:regenGlow .9s ease-in-out infinite alternate}
+@keyframes regenGlow{from{background:rgba(255,215,0,.25)!important}to{background:rgba(255,215,0,.7)!important}}
+
+/* ══ MERCADO & INVENTARIO ══ */
+.mktScroll{max-height:128px;overflow-y:auto}
+.mktScroll::-webkit-scrollbar{display:none}
+.mktBadge{position:absolute;top:1px;right:1px;background:#FF4444;color:#fff;font-size:7px;font-weight:900;padding:1px 3px;border-radius:5px;min-width:13px;height:13px;display:flex;align-items:center;justify-content:center;line-height:1}
+.mktHeader{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.mktTimerBox{font-size:9px;color:rgba(255,255,255,.6);font-weight:800;background:rgba(0,0,0,.3);padding:3px 7px;border-radius:6px;flex-shrink:0;white-space:nowrap}
+.mktCdNum{color:#FFD700;font-family:'Fredoka One';font-size:14px}
+.mktSellAll{flex:1;background:linear-gradient(135deg,#c8940f,#ffd93a);color:#3e1800;border:none;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;font-family:'Nunito'}
+.mktSellAll:active{filter:brightness(.85)}
+.mktSellAll.disabled{opacity:.38;cursor:not-allowed}
+.mktEmpty{font-size:11px;color:rgba(255,255,255,.38);text-align:center;padding:14px 0;font-weight:700;line-height:1.8}
+.mktRow{background:rgba(255,255,255,.07);border-radius:10px;padding:7px 8px;margin-bottom:5px;border:1.5px solid rgba(255,255,255,.08)}
+.mktRowEmpty{opacity:.45}
+.mktCropHead{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.mktEmo{font-size:22px;flex-shrink:0;line-height:1}
+.mktCropInfo{flex:1;min-width:0}
+.mktCropName{font-size:10px;color:#fff;font-weight:800;display:block;line-height:1.2}
+.mktStock{font-size:9px;color:#FFD700;font-weight:700}
+.mktStock.noStock{color:rgba(255,255,255,.28)}
+.mktPriceCol{text-align:right;flex-shrink:0}
+.mktMult{font-size:9px;font-weight:900;display:block;line-height:1.5}
+.mktPrice{font-size:12px;color:#fff;font-weight:900;font-family:'Fredoka One';display:block}
+/* price levels */
+.mBoom{color:#FFD700!important;text-shadow:0 0 10px rgba(255,210,0,.7)!important}
+.mktRow.mBoom{border-color:rgba(255,200,0,.45)!important;background:rgba(255,200,0,.1)!important}
+.mHigh{color:#7fff7f!important}
+.mktRow.mHigh{border-color:rgba(80,220,80,.3)!important;background:rgba(30,120,30,.1)!important}
+.mNorm{color:rgba(255,255,255,.7)!important}
+.mLow{color:#ffa070!important}
+.mktRow.mLow{border-color:rgba(255,130,50,.25)!important;background:rgba(150,50,10,.1)!important}
+.mCrash{color:#ff6060!important}
+.mktRow.mCrash{border-color:rgba(255,50,50,.45)!important;background:rgba(150,10,10,.12)!important;animation:crashPulse .9s ease-in-out infinite alternate}
+@keyframes crashPulse{from{opacity:1}to{opacity:.65}}
+.tUp{color:#7fff7f;font-size:8px}.tDn{color:#ff9090;font-size:8px}
+.mktBar{height:4px;background:rgba(255,255,255,.1);border-radius:3px;margin:3px 0 4px;position:relative;overflow:hidden}
+.mktBarFill{height:100%;border-radius:3px;transition:width .6s ease}
+.mktBarFill.mBoom{background:linear-gradient(90deg,#ffd700,#ff9800)!important}
+.mktBarFill.mHigh{background:linear-gradient(90deg,#4CAF50,#8BC34A)!important}
+.mktBarFill.mNorm{background:rgba(255,255,255,.38)!important}
+.mktBarFill.mLow{background:linear-gradient(90deg,#FF9800,#FF5722)!important}
+.mktBarFill.mCrash{background:linear-gradient(90deg,#f44336,#b71c1c)!important}
+.mktBarMark{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1.5px;height:100%;background:rgba(255,255,255,.5)}
+.mktPriceLbl{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.mktBtns{display:flex;gap:4px;margin-top:2px}
+.mktBtn1{flex:1;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:6px;padding:4px 2px;font-size:8px;font-weight:800;cursor:pointer;font-family:'Nunito';line-height:1.4;text-align:center}
+.mktBtn1:active{background:rgba(255,255,255,.28)}
+.mktBtnAll{flex:1.4;background:linear-gradient(135deg,#43a028,#7dd44a);color:#fff;border:none;border-radius:6px;padding:4px 2px;font-size:8px;font-weight:800;cursor:pointer;font-family:'Nunito';line-height:1.4;text-align:center}
+.mktBtnAll:active{filter:brightness(.85)}
+.mktNoStock{font-size:8px;color:rgba(255,255,255,.28);padding:2px 0}
+/* inventory strip on farm */
+.invStrip{gap:4px;flex-wrap:wrap;padding:0 10px 4px;align-items:center}
+.invLabel{font-size:8px;color:rgba(255,255,255,.4);font-weight:700}
+.invChip{background:rgba(255,255,255,.12);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:800;color:#fff}
+
+/* ══ CO-OP MEJORADO ══ */
+.cpCard{background:rgba(255,255,255,.09);border-radius:10px;padding:7px 9px;margin-bottom:5px;border:1.5px solid rgba(255,255,255,.1)}
+.cpCardHead{display:flex;align-items:center;gap:7px;margin-bottom:0}
+.cpBigAv{font-size:28px;flex-shrink:0}
+.cpMeta{flex:1;min-width:0}
+.cpMetaNm{font-size:11px;color:#fff;font-weight:900;line-height:1.2}
+.cpMetaSt{font-size:9px;color:rgba(255,255,255,.5)}
+.cpMetaStats{display:flex;gap:6px;margin-top:2px}
+.cpStat{font-size:9px;font-weight:800;color:#FFD700;background:rgba(255,215,0,.12);padding:1px 5px;border-radius:4px}
+.cpDotWrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.peerStatusInline{font-size:7px;color:rgba(255,255,255,.35);text-align:center;max-width:44px;line-height:1.2}
+.coopSec{font-size:8px;color:rgba(255,255,255,.45);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:6px 0 3px;display:flex;align-items:center;gap:4px}
+.coopSec::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+/* chat */
+.chatGrid{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:2px}
+.chatBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:7px;padding:3px 6px;font-size:9px;font-weight:800;cursor:pointer;font-family:'Nunito';flex:0 0 auto;transition:.12s}
+.chatBtn:active{background:rgba(255,255,255,.28);transform:scale(.92)}
+.chatBubble{background:linear-gradient(135deg,#1565c0,#42a5f5);color:#fff;border-radius:18px;padding:7px 13px;font-size:12px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.28);animation:nIn .36s cubic-bezier(.34,1.56,.64,1);transition:opacity .4s}
+/* actions */
+.coopActGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:2px}
+.coopAct{background:rgba(255,255,255,.09);border:none;color:#fff;font-family:'Nunito';font-size:8px;font-weight:800;border-radius:8px;padding:5px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.14s;line-height:1.3}
+.coopAct .cai{font-size:18px}
+.coopAct:active{transform:scale(.9);background:rgba(255,255,255,.2)}
+.coopAct.disabled{opacity:.35;cursor:not-allowed}
+.coopAct.combo{background:linear-gradient(135deg,rgba(100,60,200,.5),rgba(200,60,200,.5));border:1px solid rgba(180,100,255,.4)}
+.coopAct.combo.active{background:linear-gradient(135deg,#6a1b9a,#e040fb);animation:comboPulse .5s ease-in-out infinite alternate;border-color:#e040fb}
+@keyframes comboPulse{from{box-shadow:0 0 6px rgba(200,80,255,.5)}to{box-shadow:0 0 14px rgba(200,80,255,.9)}}
+/* missions */
+.missionCard{background:rgba(255,255,255,.08);border-radius:9px;padding:6px 8px;margin-bottom:4px;border:1.5px solid rgba(255,255,255,.08)}
+.missionCard.done{border-color:rgba(100,255,100,.35);background:rgba(40,140,40,.12)}
+.missionHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.missionTxt{font-size:9px;color:#fff;font-weight:800}
+.missionProg{font-size:9px;color:#FFD700;font-weight:900;flex-shrink:0;margin-left:6px}
+.missionBarWrap{height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.missionBarFill{height:100%;background:linear-gradient(90deg,#43a028,#FFD700);border-radius:2px;transition:width .5s}
+.missionReward{font-size:8px;color:rgba(255,215,0,.7);margin-top:2px}
+/* activity feed */
+.actFeed{display:flex;flex-direction:column;gap:2px}
+.actItem{display:flex;align-items:center;gap:5px;font-size:9px;color:rgba(255,255,255,.65);padding:2px 0}
+.actItem.yo{color:rgba(150,255,150,.8)}
+.actItem.partner{color:rgba(150,200,255,.85)}
+.actDot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.actDot.yo{background:#7fff7f}
+.actDot.partner{background:#7fbfff}
+.cpEmptyMsg{font-size:10px;color:rgba(255,255,255,.35);text-align:center;padding:16px 0;font-weight:700}
+
+/* ════════════════════════════════
+   LOBBY REDESIGN — Minimalista
+   ════════════════════════════════ */
+
+/* Apaga las nubes y fondo del body en el lobby */
+#sTitle ~ #cl1, #sTitle ~ #cl2, #sTitle ~ #cl3 { opacity: 0 !important; }
+
+/* Fondo oscuro sereno */
+#sTitle {
+  background: #0D1C0A !important;
+  position: relative;
+  overflow: hidden;
+}
+#sTitle::before {
+  content: '';
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75vw;
+  height: 75vw;
+  max-width: 380px;
+  max-height: 380px;
+  background: radial-gradient(circle, rgba(78,148,68,0.14) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+#sTitle::after { display: none !important; }
+
+/* Logo limpio */
+.logo {
+  text-align: center;
+  margin-bottom: 28px;
+  animation: none !important;
+  position: relative;
+  z-index: 2;
+}
+.logoIcon {
+  display: block;
+  font-size: 52px;
+  margin-bottom: 10px;
+  filter: none;
+  opacity: .92;
+}
+/* Oculta el .emjs original si quedara */
+.logo .emjs { display: none; }
+.logo h1 {
+  font-family: 'Fredoka One';
+  font-size: 46px;
+  background: none !important;
+  -webkit-text-fill-color: #E8E2D6 !important;
+  color: #E8E2D6 !important;
+  filter: none !important;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.logo p {
+  color: rgba(180,210,160,0.6);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Panel oscuro limpio */
+#sTitle .panel {
+  background: rgba(255,255,255,0.04) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+  padding: 22px 18px;
+}
+
+/* Inputs limpios */
+#sTitle input[type=text] {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #E8E2D6 !important;
+  border-radius: 12px;
+}
+#sTitle input[type=text]::placeholder { color: rgba(200,200,180,0.35) !important; }
+#sTitle input[type=text]:focus {
+  border-color: rgba(120,190,100,0.4) !important;
+  background: rgba(255,255,255,0.09) !important;
+  box-shadow: none;
+}
+
+/* Avatar picker */
+#sTitle .avPick {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px;
+}
+
+/* Botones minimalistas */
+#sTitle .btn {
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 13px 18px;
+  letter-spacing: .3px;
+  box-shadow: none !important;
+  transition: opacity .15s, transform .1s;
+}
+#sTitle .btn:active {
+  transform: scale(.97) !important;
+  opacity: .85;
+}
+
+/* Jugar Solo — acento verde suave */
+#sTitle .bG {
+  background: #3A7A30 !important;
+  color: #D8F0C8 !important;
+  box-shadow: none !important;
+}
+#sTitle .bG:hover { background: #447A38 !important; }
+
+/* Crear Co-op — tono cálido sutil */
+#sTitle .bA {
+  background: rgba(160,110,20,0.75) !important;
+  color: #F5DFA0 !important;
+  box-shadow: none !important;
+}
+
+/* Unirse — outline suave */
+#sTitle .bB {
+  background: rgba(40,90,180,0.45) !important;
+  color: #C0D8F8 !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(100,160,255,0.2) !important;
+}
+
+/* Cómo jugar — ghost */
+#sTitle .bGh {
+  background: rgba(255,255,255,0.04) !important;
+  color: rgba(200,200,180,0.5) !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+}
+
+/* Host & Join screens — misma paleta */
+#sHost, #sJoin {
+  background: #0D1C0A !important;
+}
+#sHost::after, #sJoin::after { display: none !important; }
+#sHost .panel, #sJoin .panel {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+}
+#sHost .panel h2, #sJoin .panel h2 {
+  color: #E8E2D6;
+  font-size: 18px;
+}
+#sHost input, #sJoin input {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #E8E2D6 !important;
+}
+.codeBig {
+  background: rgba(0,0,0,0.25) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
+.codeBig .cod {
+  color: #C9A84C !important;
+  text-shadow: 0 2px 12px rgba(200,168,76,0.3) !important;
+}
+.codeBig .hint { color: rgba(180,200,160,0.5) !important; }
+#sHost .pSlots, #sJoin .pSlots {
+  background: rgba(0,0,0,0.2) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+}
+.pSlot.filled { background: rgba(255,255,255,0.07) !important; }
+.pSlot.empty {
+  background: rgba(0,0,0,0.12) !important;
+  border: 1.5px dashed rgba(255,255,255,0.1) !important;
+}
+
+
+/* ══ ACCIONES DE GRANJA ══ */
+.farmActions{display:flex;gap:5px;margin:0 0 6px;min-height:0;flex-wrap:wrap}
+.farmActBtn{border:none;border-radius:10px;padding:7px 0;font-family:'Nunito';font-size:11px;font-weight:900;cursor:pointer;flex:1;text-align:center;transition:transform .1s,filter .1s;min-width:80px}
+.farmActBtn:active{transform:scale(.93)!important;filter:brightness(.88)}
+.faBtnHarvest{background:linear-gradient(135deg,#b8840c,#f5d03a);color:#3e1800}
+.faBtnWater{background:linear-gradient(135deg,#1255a8,#3a9af0);color:#fff}
+.faBtnPlant{background:linear-gradient(135deg,#256922,#54b04a);color:#fff}
+
+/* ── Seed Picker ── */
+.seedPickerOv{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.seedPickerOv.hide{display:none!important}
+.seedPickerBox{background:#101e0d;border:1px solid rgba(255,255,255,.1);border-radius:20px 20px 0 0;padding:16px 14px 24px;width:100%;max-width:420px;animation:sup .25s cubic-bezier(.34,1.56,.64,1)}
+.seedPickerTitle{font-size:11px;font-weight:900;color:rgba(255,255,255,.5);text-align:center;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.seedPickerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.seedPickerCard{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:1.5px solid transparent;transition:.14s}
+.seedPickerCard:active{transform:scale(.88);background:rgba(255,255,255,.18)}
+.spI{font-size:26px;line-height:1}
+.spN{font-size:8px;color:rgba(255,255,255,.75);font-weight:800;text-align:center;line-height:1.2}
+.spQ{font-size:11px;color:#FFD700;font-weight:900}
+.seedPickerClose{display:block;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);border-radius:10px;padding:10px;font-family:'Nunito';font-size:12px;font-weight:800;cursor:pointer}
+
+/* ── Cell animations ── */
+@keyframes kPlant{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-4deg)}70%{transform:scale(.94) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes kWater{0%{filter:none}35%{filter:brightness(1.6) saturate(2) hue-rotate(175deg)}100%{filter:none}}
+@keyframes kHarvest{0%{transform:scale(1);filter:brightness(1)}40%{transform:scale(1.25);filter:brightness(2.2)}100%{transform:scale(0);filter:brightness(3);opacity:0}}
+.cellPlant{animation:kPlant .45s cubic-bezier(.34,1.56,.64,1)!important}
+.cellWater{animation:kWater .5s ease!important}
+.cellHarvest{animation:kHarvest .28s ease forwards!important}
+
+/* ── Cell states ── */
+/* Dry growing plant — leve tono cálido */
+.cell.dry{background:linear-gradient(160deg,#8f6236,#6b4220)!important}
+.cell.dry::after{content:'💧';position:absolute;bottom:2px;right:2px;font-size:9px;opacity:.45;pointer-events:none}
+/* Ready — más vistoso */
+.cell.ready{background:linear-gradient(160deg,#6b5010,#4a3510)!important;border-color:#FFD700!important}
+.cell.ready::before{content:'✨';position:absolute;top:1px;right:1px;font-size:9px;z-index:3;animation:sparkleCell .7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sparkleCell{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.2) rotate(12deg)}}
+/* Empty with preview */
+.cell.empty .emptyPreview{font-size:20px;opacity:.18;transition:opacity .15s}
+.cell.empty.hasPreview .emptyPreview{font-size:18px;opacity:.28}
+.cell.empty.hasPreview:active .emptyPreview{opacity:.7}
+
+</style>
+</head>
+<body>
+<div class="cl" id="cl1"></div>
+<div class="cl" id="cl2"></div>
+<div class="cl" id="cl3"></div>
+<div id="rainWrap"></div>
+<!-- SEED PICKER -->
+<div id="seedPickerOv" class="seedPickerOv hide" onclick="closeSeedPicker()">
+  <div class="seedPickerBox" onclick="event.stopPropagation()">
+    <div class="seedPickerTitle">🌱 ¿Qué plantar?</div>
+    <div class="seedPickerGrid" id="seedPickerGrid"></div>
+    <button class="seedPickerClose" onclick="closeSeedPicker()">Cancelar</button>
+  </div>
+</div>
+<!-- FOX EVENT -->
+<div id="foxWrap" class="foxWrap hide" onclick="catchFox()">
+  <div class="foxBox">
+    <span class="foxEmo">🦊</span>
+    <div class="foxCountdown" id="foxCountdown">8</div>
+    <div class="foxMsg">¡Toca al zorro para atraparlo!</div>
+    <div class="foxLoot">Si escapa te robará semillas 🌱</div>
+  </div>
+</div>
+<!-- PLAGUE EVENT -->
+<div id="plagueWrap" class="plagueWrap hide">
+  <div class="plagueBanner">🐛 ¡PLAGA! Toca las plantas afectadas — <span class="plagueTimer" id="plagueCountdownEl">15</span>s</div>
+</div>
+<div id="notifs"></div>
+
+<!-- TITLE -->
+<div class="scr" id="sTitle">
+
+  <div class="logo">
+    <span class="logoIcon">🌾</span>
+    <h1>FarmaCooper</h1>
+    <p>Cultiva · Comercia · Coopera</p>
+  </div>
+  <div class="panel">
+    <div class="nameRow">
+      <div class="avPick" id="avBtn">🧑‍🌾</div>
+      <input type="text" id="nameInp" placeholder="Tu nombre..." maxlength="12">
+    </div>
+    <button class="btn bG" onclick="goSolo()">🌱 Jugar Solo</button>
+    <button class="btn bA" onclick="goHost()">🏠 Crear Partida Co-op</button>
+    <button class="btn bB" onclick="show('sJoin')">🔗 Unirse a Partida</button>
+    <button class="btn bGh" style="font-size:13px" onclick="showHowTo()">❓ ¿Cómo jugar?</button>
+  </div>
+</div>
+
+<!-- HOST -->
+<div class="scr hide" id="sHost">
+  <div class="panel">
+    <h2>🏠 Sala Creada</h2>
+    <div class="codeBig">
+      <div class="lbl">Código de sala</div>
+      <span class="cod" id="hostCode">------</span>
+      <div class="hint">📡 Funciona por WiFi e internet — PeerJS P2P</div>
+    </div>
+    <div class="pSlots">
+      <div class="pSlot filled" id="hSlot1"><div class="av" id="hAv1">🧑‍🌾</div><div><div class="pn" id="hNm1">Tú</div><div class="pt">🌟 Anfitrión</div></div></div>
+      <div class="pSlot empty" id="hSlot2"><div class="av">⏳</div><div><div class="pn" style="color:rgba(255,255,255,.4)">Esperando compañero...</div><div class="pt">Comparte el código</div></div></div>
+    </div>
+    <div id="peerStatusHost" class="peerStatus">🔄 Iniciando conexión PeerJS...</div>
+    <p id="hostWait" style="text-align:center;color:rgba(255,255,255,.6);font-size:12px;margin:8px 0">⏳ Esperando al compañero...</p>
+    <button class="btn bG hide" id="hostStartBtn" onclick="hostStartGame()">🚀 ¡Comenzar Partida!</button>
+    <button class="btn bGh" style="font-size:13px;margin-top:4px" onclick="show('sTitle')">← Volver</button>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div class="scr hide" id="sJoin">
+  <div class="panel">
+    <h2>🔗 Unirse a Partida</h2>
+    <p style="font-size:13px;color:rgba(255,255,255,.65);margin-bottom:12px">Código del anfitrión (WiFi o internet):</p>
+    <input class="codeInp" id="codeInp" maxlength="6" placeholder="ABC123" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+    <div id="peerStatusJoin" class="peerStatus">Ingresa el código y conecta</div>
+    <button class="btn bB" onclick="doJoin()">🔗 Conectar</button>
+    <button class="btn bGh" style="font-size:13px" onclick="show('sTitle')">← Volver</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="scr hide" id="sGame">
+  <div class="hud">
+    <div class="hSt" onclick="openModal('mLevel')" style="position:relative">
+      <span class="hic">🪙</span>
+      <div><div class="hv" id="hudCoins">0</div><div class="hl">Monedas</div></div>
+    </div>
+    <div class="hSt">
+      <span class="hic">⚡</span>
+      <div><div class="ePips" id="ePips"></div><div class="hl">Energía</div></div>
+    </div>
+    <div class="hLv" onclick="openModal('mLevel')">
+      <div class="lvt">Nv.<span id="hudLv">1</span></div>
+      <div class="xpb"><div class="xpf" id="xpFill"></div></div>
+    </div>
+    <div class="hSt" onclick="openModal('mTax')" id="taxHudSt" style="position:relative">
+      <span class="hic">📋</span>
+      <div><div class="hv" id="hudTax">--</div><div class="hl">Impuesto</div></div>
+    </div>
+    <div class="hSeas" id="seasIco" onclick="skipDay()">☀️</div>
+  </div>
+
+  <div class="world" id="world">
+    <div class="farmWrap">
+      <span class="seasBadge" id="seasBadge">☀️ Primavera • Día 1</span>
+      <div class="dayBar"><div class="dayFill" id="dayFill" style="width:0%"></div></div>
+      <div class="taxBanner" id="taxBanner"><span class="tbi">⚠️</span><span id="taxBannerText">Impuesto vence mañana</span></div>
+      <!-- Worker activity badges -->
+      <!-- Market news strip -->
+      <div id="mktNewsStrip" class="mktNews" style="display:none"></div>
+      <div id="invStrip" class="invStrip" style="display:none"></div>
+      <div class="wrkBanner" id="wrkBanner"></div>
+      <div class="farmLabel" id="myFarmLabel">🌱 Tu Granja</div>
+      <div id="farmActions" class="farmActions"></div>
+      <div class="grid" id="myGrid"></div>
+    </div>
+    <div class="barnArea" id="barnArea" style="display:none">
+      <div class="barnTitle">🐄 Corral de Animales</div>
+      <div class="barnGrid" id="barnGrid"></div>
+    </div>
+    <div class="farmWrap" id="partnerWrap" style="display:none">
+      <div class="farmLabel" id="partnerLabel">🌱 Granja Compañero</div>
+      <div class="pgrid" id="partnerGrid"></div>
+    </div>
+  </div>
+
+  <div class="btm">
+    <div class="tabs">
+      <button class="tab on" id="tab0" onclick="switchTab(0)"><span class="tI">🌱</span>Semillas</button>
+      <button class="tab"    id="tab1" onclick="switchTab(1)"><span class="tI">🛒</span>Tienda</button>
+      <button class="tab"    id="tab2" onclick="switchTab(2)"><span class="tI">🐄</span>Animales</button>
+      <button class="tab"    id="tab3" onclick="switchTab(3)"><span class="tI">🔧</span>Mejoras</button>
+      <button class="tab"    id="tab4" onclick="switchTab(4)"><span class="tI">👥</span>Co-op</button>
+      <button class="tab"    id="tab5" onclick="switchTab(5)"><span class="tI">🏆</span>Logros</button>
+      <button class="tab"    id="tab6" onclick="switchTab(6)" style="position:relative"><span class="tI">📦</span>Mercado<span id="mktTabBadge" class="mktBadge" style="display:none">0</span></button>
+    </div>
+    <div class="tBody on" id="tb0"><div class="sGrid" id="seedGrid"></div></div>
+    <div class="tBody"    id="tb1"><div class="shopScroll"><div id="shopInner"></div></div></div>
+    <div class="tBody"    id="tb2"><div class="anGrid" id="anTab"></div></div>
+    <div class="tBody"    id="tb3"><div class="upgGrid" id="upgTab"></div></div>
+    <div class="tBody" id="tb4"><div id="coopTabInner"><div class="cpEmptyMsg">Crea o únete a una sala co-op</div></div></div>
+    <div class="tBody" id="tb5"><div class="achList" id="achList"></div></div>
+    <div class="tBody" id="tb6"><div class="mktScroll" id="mktInner"></div></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="ov hide" id="mCell" onclick="ovClick(event,'mCell')"><div class="sheet">
+  <div class="handle"></div><h3 id="mCellTitle">Parcela</h3><div class="sub" id="mCellSub"></div><div id="mCellBody"></div>
+</div></div>
+<div class="ov hide" id="mLevel" onclick="ovClick(event,'mLevel')"><div class="sheet">
+  <div class="handle"></div><h3>🌟 Tu Progreso</h3><div id="mLevelBody"></div>
+  <div class="btnRow"><button class="btn bGh bSm" onclick="closeModal('mLevel')">Cerrar</button></div>
+</div></div>
+<div class="ov hide" id="mTax" onclick="ovClick(event,'mTax')"><div class="sheet">
+  <div class="handle"></div><h3>📋 Impuestos y Tasas</h3>
+  <div class="sub">Se cobran automáticamente al final de cada día</div>
+  <div id="mTaxBody"></div>
+  <div class="btnRow">
+    <button class="btn bG bSm" onclick="payTaxNow()">💸 Pagar ahora</button>
+    <button class="btn bGh bSm" onclick="closeModal('mTax')">Cerrar</button>
+  </div>
+</div></div>
+<div class="ov hide" id="mAnimal" onclick="ovClick(event,'mAnimal')"><div class="sheet">
+  <div class="handle"></div><h3>🐄 Comprar Animales</h3>
+  <div class="sub">Generan monedas por segundo automáticamente</div>
+  <div class="anModal" id="anModal"></div>
+  <div class="btnRow"><button class="btn bGh bSm" onclick="closeModal('mAnimal')">Cerrar</button></div>
+</div></div>
+<div class="ov hide" id="mUpg" onclick="ovClick(event,'mUpg')"><div class="sheet">
+  <div class="handle"></div><h3>🔧 Mejoras Permanentes</h3>
+  <div class="sub">Mejoran tu granja para siempre</div>
+  <div class="upgModal" id="upgModal"></div>
+  <div class="btnRow"><button class="btn bGh bSm" onclick="closeModal('mUpg')">Cerrar</button></div>
+</div></div>
+<div class="ov hide" id="mHowTo" onclick="ovClick(event,'mHowTo')"><div class="sheet">
+  <div class="handle"></div><h3>❓ ¿Cómo jugar?</h3>
+  <div style="font-size:12px;color:#444;line-height:1.8;margin-top:8px" id="howToBody"></div>
+  <div class="btnRow"><button class="btn bG bSm" onclick="closeModal('mHowTo')">¡Entendido!</button></div>
+</div></div>
+
+<script>
+// ═══ PLANTAS ═══
+const PLANTS={
+  wheat:     {n:'Trigo',      e:'🌾',g:['🌱','🌿','🌾'],t:28, w:1,sell:8,  buy:3,  xp:5,  lv:1},
+  mushroom:  {n:'Champiñón', e:'🍄',g:['🌱','🌿','🍄'],t:35, w:1,sell:10, buy:4,  xp:7,  lv:2},
+  carrot:    {n:'Zanahoria', e:'🥕',g:['🌱','🌿','🥕'],t:48, w:2,sell:13, buy:5,  xp:9,  lv:3},
+  potato:    {n:'Papa',      e:'🥔',g:['🌱','🌿','🥔'],t:62, w:2,sell:16, buy:7,  xp:11, lv:4},
+  tomato:    {n:'Tomate',    e:'🍅',g:['🌱','🌿','🍅'],t:70, w:2,sell:20, buy:9,  xp:14, lv:5},
+  sunflower: {n:'Girasol',   e:'🌻',g:['🌱','🌿','🌻'],t:65, w:2,sell:22, buy:10, xp:15, lv:6},
+  strawberry:{n:'Fresa',     e:'🍓',g:['🌱','🌿','🍓'],t:58, w:3,sell:20, buy:10, xp:14, lv:7},
+  corn:      {n:'Maíz',      e:'🌽',g:['🌱','🌿','🌽'],t:85, w:3,sell:28, buy:13, xp:19, lv:8},
+  pepper:    {n:'Pimiento',  e:'🫑',g:['🌱','🌿','🫑'],t:78, w:2,sell:30, buy:15, xp:21, lv:9},
+  pumpkin:   {n:'Calabaza',  e:'🎃',g:['🌱','🌿','🎃'],t:92, w:3,sell:34, buy:17, xp:23, lv:10},
+  eggplant:  {n:'Berenjena', e:'🍆',g:['🌱','🌿','🍆'],t:105,w:4,sell:44, buy:22, xp:30, lv:11},
+  blueberry: {n:'Arándano',  e:'🫐',g:['🌱','🌿','🫐'],t:90, w:3,sell:48, buy:24, xp:33, lv:12},
+  watermelon:{n:'Sandía',    e:'🍉',g:['🌱','🌿','🍉'],t:125,w:4,sell:60, buy:28, xp:40, lv:13},
+  lemon:     {n:'Limón',     e:'🍋',g:['🌱','🌿','🍋'],t:115,w:3,sell:55, buy:27, xp:38, lv:14},
+  grape:     {n:'Uva',       e:'🍇',g:['🌱','🌿','🍇'],t:155,w:5,sell:85, buy:42, xp:55, lv:15},
+};
+
+// ═══ ANIMALES ═══
+const ANIMALS={
+  chicken:{n:'Gallina',  e:'🐔',desc:'Pone huevos cada cierto tiempo',      cost:180, coinsPerSec:0.08, lv:1},
+  rabbit: {n:'Conejo',  e:'🐇',desc:'Vende pelaje a la ciudad',            cost:280, coinsPerSec:0.14, lv:2},
+  pig:    {n:'Cerdo',   e:'🐷',desc:'Muy rentable, necesita espacio',      cost:420, coinsPerSec:0.22, lv:2},
+  sheep:  {n:'Oveja',   e:'🐑',desc:'Lana de calidad premium',            cost:580, coinsPerSec:0.30, lv:3},
+  goat:   {n:'Cabra',   e:'🐐',desc:'Leche artesanal cotizada',           cost:700, coinsPerSec:0.38, lv:3},
+  cow:    {n:'Vaca',    e:'🐄',desc:'Leche y carne de alta demanda',      cost:1200,coinsPerSec:0.65, lv:4},
+  horse:  {n:'Caballo', e:'🐴',desc:'Turismo rural y trabajo duro',       cost:2000,coinsPerSec:1.10, lv:5},
+  llama:  {n:'Llama',   e:'🦙',desc:'Exportación de fibra fina',          cost:1600,coinsPerSec:0.85, lv:4},
+};
+
+// ═══ MEJORAS PERMANENTES ═══
+const UPGRADES={
+  barn:     {n:'Establo Amplio',   e:'🏚️',desc:'Aumenta máximo de animales (+3 por nivel)',             maxLv:5,baseCost:300, costMult:1.8,effect:'animals'},
+  autoWater:{n:'Riego Automático', e:'💧',desc:'Riega 3 plantas automáticamente cada día sin energía',  maxLv:4,baseCost:250, costMult:2.0,effect:'autowater'},
+  silo:     {n:'Silo de Semillas', e:'🏗️',desc:'Aumenta retorno de semillas al cosechar (+10% por nivel)',maxLv:5,baseCost:200,costMult:1.6,effect:'seedreturn'},
+  barn2:    {n:'Galpón de Herr.',  e:'🔨',desc:'Reduce coste de tienda (-10% por nivel)',               maxLv:4,baseCost:350, costMult:1.9,effect:'shopcost'},
+  mill:     {n:'Molino de Viento', e:'⛵',desc:'Restaura +2 energía extra al inicio de cada día',       maxLv:3,baseCost:400, costMult:2.2,effect:'energy'},
+  market:   {n:'Mercado Propio',   e:'🏪',desc:'Vende cultivos 15% más caro por nivel',                 maxLv:5,baseCost:500, costMult:2.0,effect:'sellbonus'},
+};
+
+// ═══ TRABAJADORES ═══
+const WORKERS={
+  planter:{
+    n:'Plantador', e:'👨‍🌾',
+    desc:'Planta semillas automáticamente en parcelas vacías. Prioridad configurable.',
+    hireCost:500,
+    // Costos de velocidad (cada nivel reduce 0.5s, máx 5 niveles: 5s→2.5s)
+    speedCosts:[800,1600,3000,5500,10000],
+    baseInterval:5, minInterval:2.5
+  },
+  waterer:{
+    n:'Regador', e:'🪣',
+    desc:'Riega todas las plantas no regadas automáticamente. Ahorra tu energía.',
+    hireCost:400,
+    speedCosts:[700,1400,2600,4800,9000],
+    baseInterval:5, minInterval:2.5
+  },
+  harvester:{
+    n:'Cosechador', e:'🚜',
+    desc:'Cosecha todos los cultivos listos automáticamente y los vende.',
+    hireCost:600,
+    speedCosts:[900,1800,3400,6200,11000],
+    baseInterval:5, minInterval:2.5
+  },
+};
+
+// ═══ LOGROS ═══
+const ACHS=[
+  {id:'h1',   n:'Primera Cosecha',   e:'🌾',d:'Cosecha tu primer cultivo',         tp:'harvest', g:1},
+  {id:'h10',  n:'Granjero Novato',   e:'🥕',d:'Cosecha 10 cultivos',               tp:'harvest', g:10},
+  {id:'h50',  n:'Granjero Experto',  e:'🌽',d:'Cosecha 50 cultivos',               tp:'harvest', g:50},
+  {id:'h200', n:'Maestro Granjero',  e:'👑',d:'Cosecha 200 cultivos',              tp:'harvest', g:200},
+  {id:'c100', n:'Ahorrador',         e:'🪙',d:'Acumula 100 monedas',               tp:'coins',   g:100},
+  {id:'c500', n:'Comerciante',       e:'💰',d:'Acumula 500 monedas',               tp:'coins',   g:500},
+  {id:'c2k',  n:'Rico Granjero',     e:'🤑',d:'Acumula 2000 monedas',              tp:'coins',   g:2000},
+  {id:'lv5',  n:'Sube de Nivel',     e:'⭐',d:'Llega al nivel 5',                  tp:'level',   g:5},
+  {id:'lv10', n:'Veterano',          e:'🌟',d:'Llega al nivel 10',                 tp:'level',   g:10},
+  {id:'d10',  n:'Persistente',       e:'📅',d:'Sobrevive 10 días',                 tp:'days',    g:10},
+  {id:'d30',  n:'Toda la Temporada', e:'🌅',d:'Sobrevive 30 días',                 tp:'days',    g:30},
+  {id:'tax5', n:'Contribuyente',     e:'📊',d:'Paga impuestos 5 veces puntualmente',tp:'taxpaid', g:5},
+  {id:'an1',  n:'Primer Animal',     e:'🐔',d:'Compra tu primer animal',           tp:'animals', g:1},
+  {id:'an5',  n:'Granja Animada',    e:'🐄',d:'Ten 5 animales al mismo tiempo',    tp:'animals', g:5},
+  {id:'upg3', n:'Mejorador',         e:'🔧',d:'Compra 3 mejoras permanentes',      tp:'upgs',    g:3},
+  {id:'cw5',  n:'Buen Compañero',    e:'💧',d:'Riega granja del compañero 5 veces',tp:'cw',      g:5},
+  {id:'cg3',  n:'Generoso',          e:'🎁',d:'Regala semillas 3 veces',           tp:'cg',      g:3},
+  {id:'var8', n:'Botanista',         e:'🌿',d:'Planta 8 variedades distintas',     tp:'var',     g:8},
+  {id:'dh5',  n:'Cosecha Masiva',    e:'🚜',d:'Cosecha 5 cultivos en un día',      tp:'dayh',    g:5},
+  {id:'rain', n:'Lluvia Bendita',    e:'🌧️',d:'Cosecha durante día lluvioso',      tp:'rainh',   g:1},
+  {id:'broke',n:'Aprendiendo',       e:'😅',d:'Quédate sin monedas para pagar',    tp:'broke',   g:1},
+  {id:'lic',  n:'Todo en Regla',     e:'📜',d:'Renueva licencia 3 veces',          tp:'licrenew',g:3},
+  {id:'wrk1', n:'Jefe Granjero',     e:'👷',d:'Contrata tu primer trabajador',     tp:'workers', g:1},
+  {id:'wrk3', n:'Empresa Agrícola',  e:'🏭',d:'Ten los 3 trabajadores activos',    tp:'workers', g:3},
+];
+
+const XPT=[0,20,50,100,180,280,400,560,750,975,1250,1580,1970,2430,2970,3600,4330,5170,6130,7220,8450];
+function xpAt(lv){return XPT[Math.min(lv,XPT.length-1)]||lv*900}
+function xpNext(lv){return xpAt(lv+1)-xpAt(lv)}
+const SEAS=['☀️ Primavera','🌞 Verano','🍂 Otoño','❄️ Invierno'];
+const SEASICO=['☀️','🌞','🍂','❄️'];
+const SMODS=[1.0,1.25,0.88,0.65];
+const WMAP={sunny:'☀️',cloudy:'☁️',rainy:'🌧️',stormy:'⛈️'};
+const AVATARS=['🧑‍🌾','👩‍🌾','🧔','👩','🧒','👧','🧙','🧝','🤠','👨‍🚀'];
+let avIdx=0;
+
+// ═══ GAME STATE ═══
+let G={
+  name:'Granjero',av:'🧑‍🌾',
+  coins:25,xp:0,lv:1,energy:16,maxEnergy:16,
+  day:1,season:0,weather:'sunny',
+  plots:10,maxPlots:50,
+  cells:[],seeds:{wheat:5,mushroom:3},fert:0,
+  total:0,dayH:0,varieties:new Set(),
+  cwSent:0,cgSent:0,rainH:0,achs:{},selSeed:'wheat',
+  animals:{},animalIncome:0,incomeAccum:0,
+  upgrades:{},upgCount:0,
+  dailyRent:8,licCost:60,licDue:7,licRenewed:0,taxPaid:0,brokeTimes:0,pendingTax:0,
+  multi:false,isHost:false,room:null,
+  pName:'Compañero',pAv:'👩‍🌾',pOnline:false,
+  pCells:[],pLv:1,
+  dayTimer:null,syncInt:null,
+  dayDur:90,dayEl:0,
+  animalTickTimer:null,
+  waitingForGuest:false,
+  // Workers
+  workers:{
+    planter: {hired:false,speedLv:0,seedPriority:Object.keys(PLANTS)},
+    waterer: {hired:false,speedLv:0},
+    harvester:{hired:false,speedLv:0},
+  },
+  workerTimers:{},
+  inventory:{},marketPrices:{},
+  titleIdx:-1,titleBonus:{sellMult:0,energyBonus:0,plotDisc:0,animalMult:0,shopDisc:0,seedDisc:0},
+  foxImmune:false,plagueImmune:false,sellBoostMult:1,growBoost:false,
+  coopStats:{harvested:0,sold:0,earned:0,watersSent:0,foxCaught:0,plaguesCured:0},
+  partnerStats:{harvested:0,sold:0,earned:0,watersSent:0,foxCaught:0,plaguesCured:0},
+  activityFeed:[],comboActive:false,comboTimer:null,partnerCoins:0,partnerInvCount:0,partnerLevel:1,
+};
+
+// ═══ SCREEN / MODAL ═══
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide')}
+function openModal(id){
+  if(id==='mTax')buildTaxModal();
+  if(id==='mLevel')buildLevelModal();
+  if(id==='mAnimal')buildAnimalModal();
+  if(id==='mUpg')buildUpgModal();
+  document.getElementById(id).classList.remove('hide');
+}
+function closeModal(id){document.getElementById(id).classList.add('hide')}
+function ovClick(e,id){if(e.target===e.currentTarget)closeModal(id)}
+
+// ═══ HOW TO PLAY ═══
+function showHowTo(){
+  document.getElementById('howToBody').innerHTML=`
+    <b>🌱 Plantar:</b> Selecciona semilla → toca parcela vacía.<br>
+    <b>💧 Regar:</b> Toca planta no regada (gasta 1⚡). Sin agua crecen lentísimo.<br>
+    <b>✂️ Cosechar:</b> Planta dorada = lista. ¡Toca para ganar monedas!<br>
+    <b>📋 Impuesto diario:</b> Cada día pagas alquiler + servicios al final del día.<br>
+    <b>📜 Licencia cada 7 días:</b> Renueva tu licencia de granjero.<br>
+    <b>🐄 Animales:</b> Generan monedas por segundo automáticamente.<br>
+    <b>🔧 Mejoras:</b> Riego automático, mercado, más animales, etc.<br>
+    <b>👷 Personal (Tienda):</b> Contrata Plantador 👨‍🌾, Regador 🪣 y Cosechador 🚜. Actúan cada 5s sin gastar tu energía. ¡Mejora su velocidad en la Tienda!<br>
+    <b>🌧️ Clima:</b> Lluvia = crecimiento rápido y bonus. Tormenta = lento.<br>
+    <b>📡 Co-op:</b> Funciona entre celulares via WiFi e internet (PeerJS). Crea sala → comparte código → compañero se une con el mismo archivo.<br>
+    <b>💡 Tip:</b> ¡Contrata trabajadores antes que gastar en semillas extras!
+  `;
+  openModal('mHowTo');
+}
+
+// ═══ NOTIFICATIONS ═══
+function notif(msg,type='suc',dur=2400){
+  const c=document.getElementById('notifs');
+  const n=document.createElement('div');
+  n.className='notif '+type;n.textContent=msg;c.appendChild(n);
+  if(c.children.length>5)c.children[0].remove();
+  setTimeout(()=>{n.style.transition='all .35s';n.style.opacity='0';n.style.transform='translateY(-12px) scale(.88)';setTimeout(()=>n.remove(),350)},dur);
+}
+function floatIncome(amount){
+  const el=document.createElement('div');el.className='incFloat';
+  el.textContent='+'+amount+'🪙';el.style.left=(30+Math.random()*40)+'vw';el.style.top='65px';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1800);
+}
+
+// ═══ MULTIPLAYER — PeerJS + BroadcastChannel + localStorage ═══
+let _peer=null,_conn=null,_bc=null,_sk='';
+
+function initMulti(code,host){
+  _sk='frmco_'+code;G.room=code;G.isHost=host;G.multi=true;
+
+  // ── PeerJS (cross-device: WiFi & internet) ──
+  if(typeof Peer!=='undefined'){
+    const peerId='fc26_'+code; // host gets fixed ID from room code
+    try{
+      _peer=new Peer(host?peerId:undefined,{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}});
+      _peer.on('error',err=>{
+        const msg=err.type==='unavailable-id'?'⚠️ Código ocupado, elige otro':'⚠️ Error P2P: '+err.type;
+        notif(msg,'err',4000);
+        setPeerStatus(host?'host':'join','err',msg);
+        console.warn('PeerJS:',err);
+      });
+      _peer.on('open',id=>{
+        setPeerStatus(host?'host':'join','ok','📡 P2P listo — '+id.slice(0,12)+'...');
+        if(!host){
+          // Guest connects to host
+          _conn=_peer.connect(peerId,{reliable:true,serialization:'json'});
+          setupPeerConn(_conn);
+          setPeerStatus('join','ok','🔄 Conectando a anfitrión...');
+        }
+      });
+      if(host){
+        _peer.on('connection',conn=>{_conn=conn;setupPeerConn(conn);});
+      }
+    }catch(e){console.warn('PeerJS init error:',e);}
+  }
+
+  // ── BroadcastChannel fallback (same browser, different tabs) ──
+  try{_bc=new BroadcastChannel(_sk);_bc.onmessage=e=>handleMsg(e.data);}catch(e){}
+
+  // ── localStorage fallback (same device) ──
+  window.addEventListener('storage',e=>{
+    if(e.key===_sk+'_relay'){
+      try{const d=JSON.parse(e.newValue||'{}');if(d&&d._from!==(host?'host':'guest'))handleMsg(d);}catch(e){}
+    }
+  });
+
+  G.syncInt=setInterval(pushState,1200);
+  // Initial hello — delayed more for guest to give PeerJS time to connect
+  setTimeout(()=>send({t:'hello',name:G.name,av:G.av}),host?600:1800);
+}
+
+function setupPeerConn(conn){
+  conn.on('open',()=>{
+    G.pOnline=true;updateCoopUI();
+    setPeerStatus(G.isHost?'host':'join','ok','✅ Conectado por P2P WebRTC');
+    setPeerStatus('game','ok','📡 P2P activo');
+    send({t:'hello',name:G.name,av:G.av});
+    notif('📡 ¡Conectado! Co-op real por PeerJS','cop',3000);
+  });
+  conn.on('data',data=>handleMsg(data));
+  conn.on('close',()=>{
+    G.pOnline=false;updateCoopUI();
+    setPeerStatus('game','err','🔴 P2P desconectado');
+    notif('🔴 Compañero desconectado de P2P','err',3000);
+  });
+  conn.on('error',err=>console.warn('Conn error:',err));
+}
+
+function setPeerStatus(where,cls,msg){
+  const ids={host:'peerStatusHost',join:'peerStatusJoin',game:'peerStatusGame'};
+  const el=document.getElementById(ids[where]);
+  if(el){el.className='peerStatus'+(cls?(' '+cls):'');el.textContent=msg;}
+}
+
+function send(data){
+  data._from=G.isHost?'host':'guest';data._ts=Date.now();
+  if(_conn&&_conn.open){try{_conn.send(data);}catch(e){}}
+  if(_bc){try{_bc.postMessage(data);}catch(e){}}
+  try{localStorage.setItem(_sk+'_relay',JSON.stringify(data));setTimeout(()=>{try{localStorage.removeItem(_sk+'_relay');}catch(e){}},300);}catch(e){}
+}
+
+function pushState(){
+  if(!G.multi)return;
+  const invCount=Object.values(G.inventory).reduce((s,v)=>s+(v||0),0);
+  send({t:'state',cells:G.cells.map(c=>({tp:c.tp,ok:c.ok,pr:+c.pr.toFixed(1),wt:c.wt,wet:c.wet,st:c.st,rdy:c.rdy,fe:c.fe,wp:c.wp})),coins:G.coins,lv:G.lv,day:G.day,season:G.season,invCount,coopStats:G.coopStats,titleIdx:G.titleIdx});
+}
+
+function handleMsg(d){
+  if(!d||!d.t)return;
+  const me=G.isHost?'host':'guest';if(d._from===me)return;
+  if(d.t==='hello'){
+    G.pName=d.name||'Compañero';G.pAv=d.av||'👩‍🌾';G.pOnline=true;
+    updateCoopUI();notif('🔗 '+G.pName+' se conectó!','cop');
+    if(G.isHost){
+      document.getElementById('hSlot2').className='pSlot filled';
+      document.getElementById('hSlot2').innerHTML=`<div class="av">${G.pAv}</div><div><div class="pn">${G.pName}</div><div class="pt">🌿 Compañero</div></div>`;
+      document.getElementById('hostStartBtn').classList.remove('hide');
+      document.getElementById('hostWait').style.display='none';
+      setPeerStatus('host','ok','✅ '+G.pName+' conectado — ¡inicia la partida!');
+    }
+    send({t:'hello',name:G.name,av:G.av});return;
+  }
+  if(d.t==='state'){G.pCells=d.cells||[];G.pLv=d.lv||1;G.pOnline=true;G.partnerCoins=d.coins||0;G.partnerInvCount=d.invCount||0;G.pTitleIdx=d.titleIdx??-1;if(d.coopStats)G.partnerStats=d.coopStats;if(!G.isHost&&d.day>G.day){G.day=d.day;G.season=d.season;}renderPartner();updateCoopUI();if(document.getElementById('tb4')?.classList.contains('on'))renderCoopTab();return;}
+  if(d.t==='marketPrices'){if(!G.isHost){G.marketPrices=d.prices||{};if(document.getElementById('tb6')?.classList.contains('on'))renderMarketTab();updateMarketBadge();}return;}
+  if(d.t==='chat'){const bubble=document.createElement('div');bubble.className='chatBubble';bubble.textContent=G.pAv+' '+d.msg;document.getElementById('notifs').appendChild(bubble);setTimeout(()=>{bubble.style.opacity='0';setTimeout(()=>bubble.remove(),400)},3500);addActivity(G.pName+': '+d.msg,'partner');return;}
+  if(d.t==='giftEnergy'){const a=d.amount||3;G.energy=Math.min(G.maxEnergy,G.energy+a);notif('⚡ +'+a+' energía de '+G.pName,'cop',3000);updateHUD();addActivity(G.pName+' te mandó ⚡'+a,'partner');return;}
+  if(d.t==='giftCrop'){const k=d.key;const am=d.amount||1;if(k&&PLANTS[k]){G.inventory[k]=(G.inventory[k]||0)+am;notif('📦 +'+am+PLANTS[k].e+' en inventario de '+G.pName,'cop',3000);updateMarketBadge();renderInvStrip();}return;}
+  if(d.t==='statsSync'){G.partnerStats=d.stats||{};checkMissions();if(document.getElementById('tb4')?.classList.contains('on'))renderCoopTab();return;}
+  if(d.t==='missionSync'){G.coopMissions=d.missions||[];if(document.getElementById('tb4')?.classList.contains('on'))renderCoopTab();return;}
+  if(d.t==='comboReady'){if(G.comboActive){G.sellBoostMult=Math.max(G.sellBoostMult,1.3);clearTimeout(G.comboTimer);G.comboActive=false;notif('🤝 ¡COMBO! Próxima venta +30% para ambos','gld',4000);}else{G.comboActive=true;G.comboTimer=setTimeout(()=>{G.comboActive=false;if(document.getElementById('tb4')?.classList.contains('on'))renderCoopTab();},10000);notif('🤝 '+G.pName+' quiere vender juntos! Pulsa Combo','cop',8000);}if(document.getElementById('tb4')?.classList.contains('on'))renderCoopTab();return;}
+  if(d.t==='start'){if(!G.isHost){G.day=d.day;G.season=d.season;beginGame();}return;}
+  if(d.t==='dayEnd'){if(!G.isHost)advanceDay();return;}
+  if(d.t==='waterMe'){let n=0;G.cells.forEach(c=>{if(c.ok&&!c.wt&&n<3){c.wt=true;c.wet=true;c.wp=true;n++;}});if(n>0){notif('💧 '+G.pName+' regó tu granja ('+n+')!','cop');renderMyFarm();}return;}
+  if(d.t==='giftSeed'){const k=d.seed;if(k&&PLANTS[k]){G.seeds[k]=(G.seeds[k]||0)+2;notif('🎁 '+G.pName+' te regaló 2x'+PLANTS[k].e+'!','cop');renderSeeds();}return;}
+  if(d.t==='helpReq'){notif('🆘 '+G.pName+' pide ayuda!','cop');send({t:'coinGift',amount:20});return;}
+  if(d.t==='coinGift'){const a=d.amount||10;G.coins+=a;notif('🪙 +'+a+' monedas de '+G.pName,'gld');updateHUD();return;}
+}
+
+// ═══ START FLOWS ═══
+function getPlayerName(){return document.getElementById('nameInp').value.trim()||'Granjero';}
+function goSolo(){G.name=getPlayerName();G.multi=false;initGame();beginGame();}
+function goHost(){
+  G.name=getPlayerName();const code=genCode();G.room=code;
+  document.getElementById('hostCode').textContent=code;
+  document.getElementById('hNm1').textContent=G.name;
+  document.getElementById('hAv1').textContent=G.av;
+  show('sHost');initGame();initMulti(code,true);G.waitingForGuest=true;
+}
+function hostStartGame(){send({t:'start',day:1,season:0});beginGame();}
+function doJoin(){
+  const code=document.getElementById('codeInp').value.trim().toUpperCase();
+  if(code.length<4){notif('⚠️ Código inválido','err');return;}
+  G.name=getPlayerName();
+  setPeerStatus('join','','🔄 Conectando a '+code+'...');
+  initGame();initMulti(code,false);
+  notif('🔍 Buscando sala '+code+'...','cop');beginGame();
+}
+function genCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+
+// ═══ GAME INIT ═══
+function initGame(){
+  G.cells=[];for(let i=0;i<G.maxPlots;i++)G.cells.push(mkCell());
+  G.coins=25;G.xp=0;G.lv=1;G.energy=16;G.maxEnergy=16;
+  G.day=1;G.season=0;G.plots=10;
+  G.seeds={wheat:5,mushroom:3};G.fert=0;
+  G.total=0;G.dayH=0;G.varieties=new Set();
+  G.cwSent=0;G.cgSent=0;G.rainH=0;G.achs={};G.selSeed='wheat';G.pCells=[];
+  G.animals={};G.animalIncome=0;G.incomeAccum=0;
+  G.upgrades={};G.upgCount=0;
+  G.dailyRent=8;G.licCost=60;G.licDue=7;G.licRenewed=0;G.taxPaid=0;G.brokeTimes=0;G.pendingTax=0;
+  G.weather=pickWeather();
+  G.marketMods={};G.marketPrices={};G.inventory={};G.titleIdx=-1;
+  G.titleBonus={sellMult:0,energyBonus:0,plotDisc:0,animalMult:0,shopDisc:0,seedDisc:0};G.foxActive=false;G.plagueActive=false;
+  G.foxImmune=false;G.plagueImmune=false;G.sellBoostMult=1;G.growBoost=false;
+  G.coopStats={harvested:0,sold:0,earned:0,watersSent:0,foxCaught:0,plaguesCured:0};
+  G.partnerStats={harvested:0,sold:0,earned:0,watersSent:0,foxCaught:0,plaguesCured:0};
+  G.activityFeed=[];G.comboActive=false;G.coopMissions=[];G.partnerCoins=0;G.partnerInvCount=0;
+  G.workers={
+    planter: {hired:false,speedLv:0,seedPriority:Object.keys(PLANTS)},
+    waterer: {hired:false,speedLv:0},
+    harvester:{hired:false,speedLv:0},
+  };
+  G.workerTimers={};
+}
+function mkCell(){return{tp:null,ok:false,pr:0,wt:false,wet:false,st:0,rdy:false,fe:false,wp:false};}
+
+function beginGame(){
+  show('sGame');
+  if(G.multi)document.getElementById('partnerWrap').style.display='block';
+  renderMyFarm();renderSeeds();renderShop();renderAnTab();renderUpgTab();renderAchs();
+  updateHUD();updateCoopUI();applyWeather();
+  rollMarket();buildMarketNews();
+  startDayTimer();startAnimalTick();startAllWorkers();startMarketTimer();
+  if(G.multi){generateMissions();setTimeout(()=>renderCoopTab(),500);}
+  // Energía: regen pasivo +1 cada 30s
+  if(G.energyRegenTimer)clearInterval(G.energyRegenTimer);
+  G.energyRegenTimer=setInterval(()=>{if(G.energy<G.maxEnergy){G.energy++;updateHUD();}},30000);
+  setPeerStatus('game','',G.multi?'🔄 Estableciendo P2P...':'Sin co-op (modo solo)');
+}
+
+// ═══ TAXES & LICENSE ═══
+function calcDailyTax(){
+  const plotFee=Math.floor(G.plots*0.4);
+  const animalFee=Object.values(G.animals).reduce((s,v)=>s+v,0)*2;
+  const weatherFee=(G.weather==='stormy')?5:0;
+  return G.dailyRent+plotFee+animalFee+weatherFee;
+}
+function calcLicCost(){return G.licCost+G.licRenewed*15;}
+function buildTaxModal(){
+  const taxAmt=calcDailyTax();const licDue=G.day>=G.licDue;const licAmt=licDue?calcLicCost():0;
+  const total=taxAmt+(licDue?licAmt:0)+G.pendingTax;
+  document.getElementById('mTaxBody').innerHTML=`
+    <div class="taxModal">
+      <h4>📋 Resumen del Día ${G.day}</h4>
+      <div class="taxRow"><span>🏡 Alquiler de granja</span><span>${G.dailyRent}🪙</span></div>
+      <div class="taxRow"><span>🌿 Tasa por parcelas (${G.plots}x)</span><span>${Math.floor(G.plots*0.4)}🪙</span></div>
+      ${Object.values(G.animals).reduce((s,v)=>s+v,0)>0?`<div class="taxRow"><span>🐄 Bienestar animal</span><span>${Object.values(G.animals).reduce((s,v)=>s+v,0)*2}🪙</span></div>`:''}
+      ${G.weather==='stormy'?'<div class="taxRow"><span>⛈️ Impuesto de tormenta</span><span>5🪙</span></div>':''}
+      ${G.pendingTax>0?`<div class="taxRow" style="color:#c62828"><span>⚠️ Deuda pendiente</span><span>${G.pendingTax}🪙</span></div>`:''}
+      ${licDue?`<div class="taxRow" style="color:#e65100"><span>📜 Renovación licencia (cada 7 días)</span><span>${licAmt}🪙</span></div>`:''}
+      <div class="taxTotal"><span>TOTAL A PAGAR</span><span style="color:#c62828">${total}🪙</span></div>
+    </div>
+    <div class="iRow"><span class="k">Tu saldo</span><span class="v ${G.coins<total?'sbR':'sbG'} sBadge">${G.coins}🪙</span></div>
+    <div class="iRow"><span class="k">Próximo impuesto</span><span class="v">Al final del día ${G.day}</span></div>
+    ${licDue?'<div class="iRow"><span class="k" style="color:#e65100">⚠️ Licencia vencida hoy</span><span class="v">Renueva antes de plantar</span></div>':''}
+    <div class="iRow"><span class="k">Próxima licencia</span><span class="v">Día ${G.licDue} → ${calcLicCost()}🪙</span></div>
+  `;
+}
+function payTaxNow(){
+  const taxAmt=calcDailyTax();const licDue=G.day>=G.licDue;const licAmt=licDue?calcLicCost():0;
+  const total=taxAmt+(licDue?licAmt:0)+G.pendingTax;
+  if(G.coins>=total){
+    G.coins-=total;G.pendingTax=0;G.taxPaid++;
+    if(licDue){G.licRenewed++;G.licDue+=7;notif('📜 ¡Licencia renovada hasta día '+G.licDue+'!','gld',3000);}
+    notif('✅ Impuestos pagados (−'+total+'🪙)','suc');updateHUD();closeModal('mTax');checkAchs();
+  } else {
+    notif('❌ Te faltan '+(total-G.coins)+'🪙 para pagar','err',3000);
+  }
+}
+function collectDailyTax(){
+  const taxAmt=calcDailyTax();const licDue=G.day>=G.licDue;const licAmt=licDue?calcLicCost():0;
+  const total=taxAmt+(licDue?licAmt:0);
+  if(G.coins>=total){
+    G.coins-=total;G.taxPaid++;
+    if(licDue){G.licRenewed++;G.licDue+=7;notif('📜 Licencia auto-renovada hasta día '+G.licDue,'gld',3500);}
+    notif('📋 Impuesto cobrado: −'+total+'🪙','warn',3000);
+  } else {
+    const paid=Math.min(G.coins,total);G.coins=Math.max(0,G.coins-paid);
+    G.pendingTax+=(total-paid);G.brokeTimes++;
+    notif('⚠️ ¡Sin fondos! Deuda: '+G.pendingTax+'🪙','err',4000);checkAchs();
+  }
+  updateHUD();updateTaxHUD();
+}
+function updateTaxHUD(){
+  document.getElementById('hudTax').textContent=calcDailyTax()+'🪙';
+  const licSoon=(G.licDue-G.day)<=1;const hasDebt=G.pendingTax>0;
+  const bannerEl=document.getElementById('taxBanner');
+  if(licSoon||hasDebt){
+    bannerEl.classList.add('show');
+    document.getElementById('taxBannerText').textContent=hasDebt?'⚠️ Deuda: '+G.pendingTax+'🪙! ¡Cosecha ya!':'📜 Licencia vence en '+(G.licDue-G.day)+' día(s) — '+calcLicCost()+'🪙';
+  } else bannerEl.classList.remove('show');
+}
+
+// ═══ DAY TIMER ═══
+function startDayTimer(){
+  if(G.dayTimer)clearInterval(G.dayTimer);
+  G.dayEl=0;
+  G.dayTimer=setInterval(()=>{
+    G.dayEl++;
+    document.getElementById('dayFill').style.width=Math.min(G.dayEl/G.dayDur*100,100)+'%';
+    tickGrow();
+    if(G.dayEl%15===0&&G.dayEl>0){trySpawnFox();trySpawnPlague();}
+    if(G.dayEl>=G.dayDur){
+      clearInterval(G.dayTimer);
+      if(G.isHost||!G.multi){if(G.multi)send({t:'dayEnd'});advanceDay();}
+    }
+  },1000);
+}
+function skipDay(){if(!G.dayTimer)return;G.dayEl=G.dayDur;}
+function advanceDay(){
+  collectDailyTax();G.day++;G.dayH=0;
+  const millLv=G.upgrades.mill||0;
+  G.maxEnergy=Math.min(40,16+Math.floor(G.lv/2)+(G.titleBonus?.energyBonus||0));G.energy=G.maxEnergy;
+  const awLv=G.upgrades.autoWater||0;
+  if(awLv>0){let autoW=0;G.cells.forEach(c=>{if(c.ok&&!c.wt&&autoW<awLv*3){c.wt=true;c.wet=true;autoW++;}});if(autoW>0)notif('💧 Riego automático regó '+autoW+' plantas','suc',2000);}
+  G.cells.forEach(c=>{if(c.ok){c.wt=false;c.wet=false;c.wp=false;}});
+  if(G.day>1&&(G.day-1)%7===0){G.season=(G.season+1)%4;notif('🗓️ Nueva estación: '+SEAS[G.season]+'!','gld',3000);}
+  G.dailyRent=8+Math.floor(G.day/5);G.weather=pickWeather();applyWeather();
+  updateHUD();updateTaxHUD();renderMyFarm();checkAchs();
+  notif('🌅 ¡Día '+G.day+' — Impuesto: '+calcDailyTax()+'🪙!','suc',2500);
+  rollMarket();buildMarketNews();
+  startDayTimer();
+}
+function pickWeather(){const r=Math.random();if(G.season===3)return r<.5?'cloudy':r<.8?'stormy':'sunny';if(G.season===1)return r<.55?'sunny':r<.82?'cloudy':'rainy';return r<.45?'sunny':r<.72?'cloudy':r<.92?'rainy':'stormy';}
+function applyWeather(){
+  const rain=document.getElementById('rainWrap');rain.classList.remove('on','stormy');rain.innerHTML='';
+  document.getElementById('seasIco').textContent=SEASICO[G.season];
+  document.getElementById('seasBadge').textContent=SEAS[G.season]+' • Día '+G.day;
+  if(G.weather==='rainy'||G.weather==='stormy'){
+    rain.classList.add('on');if(G.weather==='stormy')rain.classList.add('stormy');
+    const count=G.weather==='stormy'?80:55;
+    for(let i=0;i<count;i++){
+      const d=document.createElement('div');d.className='rdrop';
+      const w=G.weather==='stormy'?(1.5+Math.random()*2):(1+Math.random()*1.5);
+      const h=G.weather==='stormy'?(18+Math.random()*22):(12+Math.random()*18);
+      const spd=G.weather==='stormy'?(0.35+Math.random()*.5):(0.5+Math.random()*.7);
+      d.style.left=Math.random()*110+'vw';d.style.width=w+'px';d.style.height=h+'px';
+      d.style.animationDuration=spd+'s';d.style.animationDelay=(Math.random()*2)+'s';d.style.opacity=(0.65+Math.random()*.35)+'';
+      rain.appendChild(d);
+    }
+  }
+}
+
+// ═══ ANIMAL TICK ═══
+function startAnimalTick(){
+  if(G.animalTickTimer)clearInterval(G.animalTickTimer);
+  G.animalTickTimer=setInterval(()=>{
+    const totalInc=calcAnimalIncome();if(totalInc<=0)return;
+    G.incomeAccum+=totalInc;
+    if(G.incomeAccum>=1){const earn=Math.floor(G.incomeAccum);G.incomeAccum-=earn;G.coins+=earn;updateHUD();if(earn>=3)floatIncome(earn);}
+  },1000);
+}
+function calcAnimalIncome(){
+  let total=0;Object.entries(G.animals).forEach(([k,cnt])=>{if(ANIMALS[k]&&cnt>0)total+=ANIMALS[k].coinsPerSec*cnt;});
+  return total*(1+(G.upgrades.market||0)*0.05)*(1+(G.titleBonus?.animalMult||0));
+}
+function totalAnimals(){return Object.values(G.animals).reduce((s,v)=>s+v,0);}
+function maxAnimals(){return 4+(G.upgrades.barn||0)*3;}
+
+// ═══ GROWTH TICK ═══
+function tickGrow(){
+  let changed=false;
+  G.cells.forEach(c=>{
+    if(!c.ok||c.rdy)return;const p=PLANTS[c.tp];if(!p)return;
+    const sm=SMODS[G.season];const wm=G.weather==='rainy'?1.45:G.weather==='stormy'?.58:G.weather==='cloudy'?.88:1;
+    const fm=c.fe?2.1:1;const wm2=c.wt?1:0.38;const gbm=G.growBoost?1.8:1;
+    c.pr=Math.min(100,c.pr+(100/p.t)*sm*wm*fm*wm2*gbm);
+    const ns=c.pr<33?0:c.pr<67?1:2;if(ns!==c.st){c.st=ns;changed=true;}
+    if(c.pr>=100&&!c.rdy){c.rdy=true;changed=true;notif(p.e+' ¡'+p.n+' lista para cosechar!','suc',2500);}
+  });
+  if(changed)renderMyFarm();
+}
+
+// ═══ RENDER FARM ═══
+function renderMyFarm(){
+  const g=document.getElementById('myGrid');g.innerHTML='';
+  const myTitle=G.titleIdx>=0&&TITLE_DEFS[G.titleIdx]?TITLE_DEFS[G.titleIdx].e+' '+TITLE_DEFS[G.titleIdx].n+' · ':'';document.getElementById('myFarmLabel').textContent=myTitle+G.name+' ('+(G.plots)+' parcelas)';
+  for(let i=0;i<G.maxPlots;i++){
+    const c=G.cells[i];const locked=i>=G.plots;
+    const d=document.createElement('div');d.className='cell';
+    if(locked){
+      d.classList.add('locked');const cost=35+(i-G.plots)*14;
+      d.addEventListener('click',()=>buyPlot(i));
+    } else if(!c.ok){
+      d.classList.add('empty');
+      const selP=PLANTS[G.selSeed];const hasSelSeed=selP&&selP.lv<=G.lv&&(G.seeds[G.selSeed]||0)>0&&G.energy>0;
+      d.innerHTML='<span class="emptyPreview">'+(hasSelSeed?selP.e:'＋')+'</span>';
+      if(hasSelSeed)d.classList.add('hasPreview');
+      d.addEventListener('click',()=>plant(i));
+    } else {
+      if(c.wet)d.classList.add('wet');else if(!c.rdy)d.classList.add('dry');if(c.rdy)d.classList.add('ready');
+      const p=PLANTS[c.tp];const em=p?p.g[Math.min(c.st,2)]:'🌱';
+      const pctTxt=c.rdy?'✂️ TAP':Math.floor(c.pr)+'%';
+      const bc=c.pr>=100?'#FFD700':c.wt?'#4CAF50':'#FF9800';
+      d.innerHTML=`<span class="pemi">${em}</span><span class="ptxt">${pctTxt}</span><div class="pbar"><div class="pbf" style="width:${c.pr}%;background:${bc}"></div></div>${c.wp?'<span class="wtag">💧</span>':''}${c.fe?'<span class="ftag">⚗️</span>':''}`;
+      if(G.plagueActive&&c.plagued)d.classList.add('plagued');
+      d.addEventListener('click',()=>c.rdy?harvest(i):cellAction(i));
+    }
+    g.appendChild(d);
+  }
+  const barnArea=document.getElementById('barnArea');
+  if(totalAnimals()>0){barnArea.style.display='block';renderBarn();}
+  else barnArea.style.display='none';
+  updateWorkerBanner();
+  renderFarmActions();
+}
+function renderPartner(){
+  const g=document.getElementById('partnerGrid');g.innerHTML='';
+  const pt=G.pTitleIdx>=0?TITLE_DEFS[G.pTitleIdx]?.e+' '+TITLE_DEFS[G.pTitleIdx]?.n+' · ':'';document.getElementById('partnerLabel').textContent=G.pAv+' '+(pt||'')+G.pName;
+  const cells=G.pCells.length>0?G.pCells:Array(10).fill({ok:false});
+  cells.forEach(c=>{
+    const d=document.createElement('div');d.className='cell';
+    if(!c||!c.ok){d.classList.add('empty');d.innerHTML='<span class="plus" style="font-size:12px;opacity:.2">·</span>';}
+    else{if(c.wet)d.classList.add('wet');if(c.rdy)d.classList.add('ready');const p=c.tp&&PLANTS[c.tp];const em=p?p.g[Math.min(c.st||0,2)]:'🌱';const bc=(c.pr||0)>=100?'#FFD700':c.wt?'#4CAF50':'#FF9800';d.innerHTML=`<span class="pemi">${em}</span><div class="pbar"><div class="pbf" style="width:${c.pr||0}%;background:${bc}"></div></div>`;}
+    g.appendChild(d);
+  });
+}
+function renderBarn(){
+  const g=document.getElementById('barnGrid');g.innerHTML='';
+  Object.entries(G.animals).forEach(([k,cnt])=>{
+    if(!cnt||cnt<=0)return;const a=ANIMALS[k];if(!a)return;
+    const d=document.createElement('div');d.className='barnCell';
+    d.innerHTML=`<span class="bIco">${a.e}</span><span class="bNm">${a.n} x${cnt}</span><span class="bInc">+${(a.coinsPerSec*cnt).toFixed(2)}/s</span>`;
+    g.appendChild(d);
+  });
+}
+function updateWorkerBanner(){
+  const banner=document.getElementById('wrkBanner');banner.innerHTML='';
+  const types=[['planter','👨‍🌾','Plantador'],['waterer','🪣','Regador'],['harvester','🚜','Cosechador']];
+  types.forEach(([key,emo,name])=>{
+    if(!G.workers[key].hired)return;
+    const w=WORKERS[key];const spd=getWorkerIntervalSec(key);
+    const d=document.createElement('div');d.className='wrkBadge pulse';
+    d.textContent=emo+' '+name+' ('+spd+'s)';banner.appendChild(d);
+  });
+}
+
+// ═══ PLANT ═══
+function plant(idx){
+  const k=G.selSeed;
+  const canDirect=k&&PLANTS[k]&&PLANTS[k].lv<=G.lv&&(G.seeds[k]||0)>0&&G.energy>0;
+  if(!canDirect){showSeedPicker(idx);return;}
+  doPlantCell(idx,k);
+}
+function doPlantCell(idx,k){
+  const p=PLANTS[k];if(!p)return;
+  if(p.lv>G.lv){notif('🔒 Nivel '+p.lv+' requerido','err');return;}
+  if((G.seeds[k]||0)<1){notif('❌ Sin semillas de '+p.n,'err');return;}
+  if(G.energy<1){notif('⚡ Sin energía','err');return;}
+  if(G.pendingTax>0)notif('⚠️ Deuda: '+G.pendingTax+'🪙','warn',2500);
+  G.cells[idx]={tp:k,ok:true,pr:0,wt:false,wet:false,st:0,rdy:false,fe:false,wp:false};
+  G.seeds[k]--;G.energy--;G.varieties.add(k);
+  renderMyFarm();renderSeeds();renderFarmActions();updateHUD();checkAchs();
+  const cellEl=document.getElementById('myGrid')?.children[idx];
+  if(cellEl){cellEl.classList.add('cellPlant');setTimeout(()=>cellEl?.classList.remove('cellPlant'),500);}
+}
+function cellAction(idx){
+  const c=G.cells[idx];if(!c.ok)return;
+  // Plague cure first
+  if(G.plagueActive&&c.plagued){curePlague(idx);return;}
+  if(!c.wt){
+    c.wt=true;c.wet=true;
+    renderMyFarm();renderFarmActions();
+    const cellEl=document.getElementById('myGrid')?.children[idx];
+    if(cellEl){cellEl.classList.add('cellWater');setTimeout(()=>cellEl?.classList.remove('cellWater'),500);}
+    notif('💧 Regada','suc',900);
+  } else showCellModal(idx);
+}
+function showCellModal(idx){
+  const c=G.cells[idx];const p=PLANTS[c.tp];if(!p)return;
+  const mktLv=G.upgrades.market||0;const sellPrice=Math.floor(p.sell*(1+mktLv*0.15));
+  document.getElementById('mCellTitle').textContent=p.e+' '+p.n;
+  document.getElementById('mCellSub').textContent=c.rdy?'¡Lista para cosechar!':'Creciendo...';
+  document.getElementById('mCellBody').innerHTML=`
+    <div class="pdH"><span class="bI">${p.g[c.st]}</span>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <span class="sBadge sbG">📈 ${Math.floor(c.pr)}%</span>
+      <span class="sBadge sbY">🪙 +${sellPrice}${mktLv>0?' (💹Mercado)':''}</span>
+      <span class="sBadge sbB">💧 ${c.wt?'Regada ✅':'Seca — crece lento'}</span>
+      ${c.fe?'<span class="sBadge sbG">⚗️ Fertilizada 2x</span>':''}
+    </div></div>
+    <div class="btnRow">
+      ${!c.wt?`<button class="btn bB bSm" onclick="cellAction(${idx});closeModal('mCell')">💧 Regar</button>`:''}
+      ${G.fert>0&&!c.fe?`<button class="btn bA bSm" onclick="doFert(${idx})">⚗️ Fertilizar</button>`:''}
+      ${c.rdy?`<button class="btn bG bSm" onclick="harvest(${idx});closeModal('mCell')">✂️ Cosechar</button>`:''}
+      <button class="btn bR bSm" onclick="removeCell(${idx});closeModal('mCell')">🗑️ Quitar</button>
+    </div>`;
+  openModal('mCell');
+}
+function doFert(idx){if(G.fert<1)return;G.fert--;G.cells[idx].fe=true;notif('⚗️ ¡Fertilizante aplicado! 2x','suc');closeModal('mCell');renderMyFarm();}
+function removeCell(idx){G.cells[idx]=mkCell();renderMyFarm();}
+function plotCost(idx){const base=Math.floor(60*Math.pow(1.28,idx-9));const disc=1-(G.titleBonus?.plotDisc||0);return Math.max(50,Math.floor(base*disc));}
+function buyPlot(idx){const cost=plotCost(idx);if(G.coins<cost){notif('💰 Necesitas '+fmtNum(cost)+'🪙','err');return;}G.coins-=cost;G.plots=Math.min(idx+1,G.maxPlots);notif('🌿 ¡Parcela '+G.plots+' desbloqueada!','suc');renderMyFarm();updateHUD();}
+
+// ═══ HARVEST ═══
+function addXp(amount){
+  G.xp+=amount;
+  while(G.xp>=xpAt(G.lv+1)&&G.lv<20){
+    G.lv++;G.maxEnergy=Math.min(28,16+Math.floor(G.lv/2));G.energy=G.maxEnergy;
+    const fl=document.createElement('div');fl.className='lvFlash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),800);
+    notif('🌟 ¡Nivel '+G.lv+'! Energía: '+G.maxEnergy,'gld',3500);
+  }
+}
+function harvest(idx){
+  const c=G.cells[idx];if(!c.rdy)return;const p=PLANTS[c.tp];if(!p)return;
+  G.inventory[c.tp]=(G.inventory[c.tp]||0)+1;
+  G.total++;G.dayH++;
+  if(G.weather==='rainy'||G.weather==='stormy')G.rainH++;
+  G.varieties.add(c.tp);G.cells[idx]=mkCell();
+  const siloLv=G.upgrades.silo||0;
+  if(Math.random()<0.30+siloLv*0.10)G.seeds[c.tp]=(G.seeds[c.tp]||0)+1;
+  addXp(p.xp);
+  const curP=G.marketPrices[c.tp];
+  const hint=curP?(curP.mult>=1.5?'💰 precio ALTO ahora':curP.mult<=0.25?'⚠️ precio bajo':''):'';
+  if(G.multi){G.coopStats.harvested++;syncCoopStats();addActivity('Cosechaste '+p.e+' '+p.n,'yo');}
+  // Flash harvest animation before re-render
+  const hCellEl=document.getElementById('myGrid')?.children[idx];
+  if(hCellEl){hCellEl.classList.add('cellHarvest');
+    setTimeout(()=>{renderMyFarm();renderFarmActions();renderSeeds();updateHUD();updateMarketBadge();renderInvStrip();checkAchs();},220);
+  } else {renderMyFarm();renderFarmActions();renderSeeds();updateHUD();updateMarketBadge();renderInvStrip();checkAchs();}
+  notif(p.e+' +1 📦'+(hint?' — '+hint:''),'suc',1100);
+}
+
+// ═══ HUD ═══
+function updateHUD(){
+  document.getElementById('hudCoins').textContent=G.coins;
+  document.getElementById('hudLv').textContent=G.lv;
+  document.getElementById('seasBadge').textContent=SEAS[G.season]+' • Día '+G.day;
+  const cur=G.xp-xpAt(G.lv),need=xpNext(G.lv);
+  document.getElementById('xpFill').style.width=Math.max(0,Math.min(100,(cur/need)*100))+'%';
+  const pips=document.getElementById('ePips');pips.innerHTML='';
+  const sh=Math.min(G.maxEnergy,16);
+  for(let i=0;i<sh;i++){const ep=document.createElement('div');ep.className='ep'+(i<G.energy?' on':'');pips.appendChild(ep);}
+}
+
+// ═══ SEEDS ═══
+function renderSeeds(){
+  const g=document.getElementById('seedGrid');g.innerHTML='';
+  Object.entries(PLANTS).forEach(([k,p])=>{
+    const locked=p.lv>G.lv;const cnt=G.seeds[k]||0;
+    const d=document.createElement('div');d.className='sCard'+(G.selSeed===k?' sel':'')+(locked?' lk':'');
+    d.innerHTML=`${locked?'<span class="slk">🔒</span>':''}<span class="sI">${p.e}</span><span class="sN">${p.n}</span><span class="sC">x${cnt}</span><span class="sX">${p.t}s•Nv${p.lv}</span>`;
+    d.addEventListener('click',()=>{if(locked){notif('🔒 Nivel '+p.lv+' requerido','err');return;}G.selSeed=k;renderSeeds();notif(p.e+' '+p.n+' seleccionada','suc',1100);});
+    g.appendChild(d);
+  });
+}
+
+// ═══ SHOP (3 secciones: Semillas / Artículos / Personal) ═══
+function renderShop(){
+  const g=document.getElementById('shopInner');g.innerHTML='';
+  const disc=1-((G.upgrades.barn2||0)*0.10)-(G.titleBonus?.shopDisc||0);
+
+  // ── 🌱 SEMILLAS ──
+  const s1=document.createElement('div');s1.className='shopSec';s1.textContent='🌱 Semillas (x3 unidades)';g.appendChild(s1);
+  const sg=document.createElement('div');sg.className='shSeedGrid';
+  Object.entries(PLANTS).forEach(([k,p])=>{
+    const cost=Math.ceil(p.buy*disc);const unlocked=p.lv<=G.lv;const can=G.coins>=cost&&unlocked;
+    const mMod=G.marketMods[k]||1;const mLab=getModLabel(mMod);
+    const d=document.createElement('div');d.className='shSeedCard'+(can?'':' poor')+(mLab?(' mTagBorder '+(mLab.dir==='down'?'mBorderDown':'mBorderUp')):'');
+    d.innerHTML=`${mLab?`<span class="mTag ${mLab.cls}">${mLab.txt}</span>`:''}
+      <span class="ssLv">${unlocked?'Nv'+p.lv:'🔒'+p.lv}</span><span class="ssI">${p.e}</span><span class="ssN">${p.n}</span><span class="ssC">${cost}🪙</span>`;
+    d.addEventListener('click',()=>buySeed(k,p));sg.appendChild(d);
+  });
+  g.appendChild(sg);
+
+  // ── 🛒 ARTÍCULOS ──
+  const s2=document.createElement('div');s2.className='shopSec';s2.textContent='🛒 Artículos';g.appendChild(s2);
+  const ig=document.createElement('div');ig.className='shItemGrid';
+  // ── Artículos organizados por categoría ──
+  const itemSections=[
+    {label:'🌿 Cultivo', items:[
+      {n:'Regar granja entera', e:'💧', cost:Math.ceil(40*disc),
+        fn:()=>{let n=0;G.cells.forEach(c=>{if(c.ok&&!c.wt){c.wt=true;c.wet=true;n++;}});notif('💧 '+n+' plantas regadas','suc');renderMyFarm();}},
+      {n:'Fertilizante x5',    e:'⚗️', cost:Math.ceil(50*disc),
+        fn:()=>{G.fert+=5;notif('⚗️ +5 fertilizante en stock','suc');}},
+      {n:'Fertilizar TODO',    e:'🧪', cost:Math.ceil(120*disc),
+        fn:()=>{let n=0;G.cells.forEach(c=>{if(c.ok&&!c.fe&&!c.rdy){c.fe=true;n++;}});notif('🧪 '+n+' plantas fertilizadas','gld');renderMyFarm();}},
+      {n:'Lluvia Artificial',  e:'☔', cost:Math.ceil(110*disc),
+        fn:()=>{G.growBoost=true;setTimeout(()=>{G.growBoost=false;notif('☔ Lluvia artificial terminó','warn',2000);},45000);notif('☔ Plantas crecen 1.8× por 45s!','gld',3000);}},
+      {n:'Semillas Doradas x3',e:'✨', cost:Math.ceil(95*disc),
+        fn:()=>{const ks=Object.keys(PLANTS).filter(k=>PLANTS[k].lv<=G.lv);const k=ks[Math.floor(Math.random()*ks.length)];G.seeds[k]=(G.seeds[k]||0)+3;notif('✨ +3 semillas doradas de '+PLANTS[k].e+PLANTS[k].n,'gld');renderSeeds();}},
+      {n:'Pack semillas x8',   e:'🎒', cost:Math.ceil(130*disc),
+        fn:()=>{Object.entries(PLANTS).forEach(([k,p])=>{if(p.lv<=G.lv)G.seeds[k]=(G.seeds[k]||0)+8;});notif('🎒 ¡Pack x8 aplicado a todo!','gld');renderSeeds();}},
+    ]},
+    {label:'⚡ Energía & Tiempo', items:[
+      {n:'Poción energía +6',  e:'⚡', cost:Math.ceil(25*disc),
+        fn:()=>{G.energy=Math.min(G.maxEnergy,G.energy+6);notif('⚡ +6 energía','suc');updateHUD();}},
+      {n:'Energía máxima',     e:'🔋', cost:Math.ceil(55*disc),
+        fn:()=>{G.energy=G.maxEnergy;notif('🔋 Energía al máximo','suc');updateHUD();}},
+      {n:'Acelerar día +20%',  e:'⏩', cost:18,
+        fn:()=>{G.dayEl=Math.min(G.dayEl+Math.floor(G.dayDur*0.2),G.dayDur);notif('⏩ Día acelerado 20%','suc');}},
+      {n:'Jornada Extra +40s', e:'🌅', cost:Math.ceil(65*disc),
+        fn:()=>{G.dayDur+=40;notif('🌅 +40s al día de hoy','gld',2500);}},
+    ]},
+    {label:'🛡️ Protección', items:[
+      {n:'Espantapájaros',     e:'🪆', cost:Math.ceil(180*disc),
+        fn:()=>{G.foxImmune=true;setTimeout(()=>{G.foxImmune=false;},90000);notif('🪆 Inmune al zorro por 90s','gld',3000);}},
+      {n:'Pesticida instantáneo',e:'🧴',cost:Math.ceil(150*disc),
+        fn:()=>{if(G.plagueActive){clearInterval(_plagueCdTimer);plagueExpired.skipDmg=true;G.plagueActive=false;document.getElementById('plagueWrap').classList.add('hide');_plagueTargets.forEach(i=>{if(G.cells[i])G.cells[i].plagued=false;});_plagueTargets=[];renderMyFarm();notif('🧴 ¡Plaga eliminada al instante!','gld',2500);}else{G.plagueImmune=true;setTimeout(()=>{G.plagueImmune=false;},90000);notif('🧴 Inmune a plagas por 90s','gld',3000);}}},
+      {n:'Seguro de cosecha',  e:'📋', cost:Math.ceil(140*disc),
+        fn:()=>{G.plagueImmune=true;notif('📋 Próxima plaga no daña nada','gld',3000);}},
+    ]},
+    {label:'💰 Economía', items:[
+      {n:'Poción de Venta ×1.6',e:'💊',cost:Math.ceil(100*disc),
+        fn:()=>{G.sellBoostMult=1.6;notif('💊 Próxima venta vale +60%','gld',3000);}},
+      {n:'Detector de monedas',e:'🔍', cost:Math.ceil(45*disc),
+        fn:()=>{const g=25+Math.floor(Math.random()*65);G.coins+=g;notif('🔍 ¡Encontraste '+g+'🪙!','gld',2500);updateHUD();}},
+      {n:'Caja Misteriosa',    e:'🎲', cost:Math.ceil(80*disc),
+        fn:()=>{const r=Math.random();
+          if(r<.12){const lose=Math.min(G.coins,30+Math.floor(Math.random()*40));G.coins-=lose;notif('🎲 Mala suerte... −'+lose+'🪙','err',3000);}
+          else if(r<.35){const k=Object.keys(PLANTS).filter(k2=>PLANTS[k2].lv<=G.lv);const rk=k[Math.floor(Math.random()*k
